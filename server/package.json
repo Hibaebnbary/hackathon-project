@@ -1,0 +1,18 @@
+{
+  "name": "flashcards-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "predev": "node scripts/check-node.cjs",
+    "dev": "node --watch src/index.js",
+    "prestart": "node scripts/check-node.cjs",
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

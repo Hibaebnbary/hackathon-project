@@ -1,0 +1,180 @@
+/* עיצוב בסיסי, כדי שלא תבזבזו זמן על CSS.
+   אפשר לשנות הכול. מחלקות מוכנות לשימוש:
+   .container  .subtitle  .error  .row  .cards-grid  .card-wrap  button.small  button.danger
+   .card ו-.card.flipped (ובתוכן .card-inner, .card-front, .card-back) */
+
+:root {
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --text: #22252b;
+  --muted: #6b7280;
+  --accent: #5b4bdb;
+  --accent-dark: #4638b3;
+  --danger: #c0392b;
+  --border: #e3e1da;
+  font-family: system-ui, 'Segoe UI', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 16px 64px;
+}
+
+h1 {
+  margin: 0 0 4px;
+}
+
+.subtitle {
+  margin: 0 0 24px;
+  color: var(--muted);
+}
+
+.error {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* --- טפסים --- */
+.row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+input[type='text'] {
+  flex: 1;
+  padding: 10px 12px;
+  font: inherit;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+button {
+  padding: 10px 16px;
+  font: inherit;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--accent-dark);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+button.secondary {
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border);
+}
+
+button.danger {
+  background: var(--danger);
+}
+
+/* --- רשימת הסטטוס (מסך הבדיקה) --- */
+.status-list {
+  list-style: none;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.status-list li {
+  padding: 4px 0;
+}
+
+/* --- עטיפה לכרטיס ולכפתור שמתחתיו --- */
+.card-wrap {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+
+.card-wrap .card {
+  width: 100%;
+}
+
+button.small {
+  padding: 4px 12px;
+  font-size: 0.85rem;
+}
+
+/* --- כרטיסים מתהפכים (flip cards) ---
+   מבנה ה-HTML הנדרש:
+   <div class="card"> או <div class="card flipped">
+     <div class="card-inner">
+       <div class="card-front">שאלה</div>
+       <div class="card-back">תשובה</div>
+     </div>
+   </div>
+*/
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  height: 180px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s;
+  transform-style: preserve-3d;
+}
+
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  backface-visibility: hidden;
+  overflow: auto;
+}
+
+.card-front {
+  background: var(--surface);
+  font-weight: 600;
+}
+
+.card-back {
+  background: var(--accent);
+  color: #fff;
+  transform: rotateY(180deg);
+}
