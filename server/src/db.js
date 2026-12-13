@@ -1,7 +1,14 @@
-import Database from 'better-sqlite3';
+import mongoose from 'mongoose';
+import 'dotenv/config';
 
-const db = new Database('app.db');
+const connectDB = async () => {
+  try {
+    await mongoose.connect(process.env.MONGO_URI);
+    console.log('MongoDB Atlas connected successfully!');
+  } catch (error) {
+    console.error('MongoDB connection error:', error.message);
+    process.exit(1);
+  }
+};
 
-// כאן תוסיפו בהמשך טבלאות עבור המשחק שלכן (למשל תוצאות או תרחישים)
-
-export default db;
+export default connectDB;
