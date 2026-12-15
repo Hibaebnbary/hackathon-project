@@ -1,25 +1,38 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+// בהמשך נייבא לכאן את המסכים של שתיכן:
+// import GameScreen from './components/game/GameScreen';
 
 function App() {
-  const [serverStatus, setServerStatus] = useState('בודק חיבור לשרת...');
+  // ניהול המסך הפעיל כרגע (כדי שתוכלי לעבוד ישר על המשחק, שמנו כברירת מחדל 'game')
+  // בהמשך נשנה את ברירת המחדל ל-'welcome' כשמסכי הפתיחה יהיו מוכנים
+  const [currentScreen, setCurrentScreen] = useState('game');
 
-  useEffect(() => {
-    fetch('/api/health')
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.ok) {
-          setServerStatus('מחובר בהצלחה לשרת ולמסד הנתונים ✓');
-        }
-      })
-      .catch(() => setServerStatus('שגיאה בחיבור לשרת ✗'));
-  }, []);
+  // נתוני השחקן המשותפים לכל המסכים (נתוני דמה לבדיקה עד לחיבור ה-Login)
+  const [user, setUser] = useState({
+    userId: 1,
+    username: 'היבה',
+    ageGroup: '11-13',
+    level: 1,
+    totalScore: 0,
+  });
 
   return (
-    <main className="container">
-      <h1>משחק להעלאת מוגנות ברשת</h1>
-      <p className="subtitle">{serverStatus}</p>
-      <p>התשתית מוכנה! פתחו branch חדש והתחילו לבנות את מסכי המשחק.</p>
-    </main>
+    <div className="screen-container">
+      {/* כאן נציג את המסך המתאים לפי currentScreen */}
+      {currentScreen === 'game' && (
+        <div>
+          <h2>מסך המשחק של {user.username}</h2>
+          <p>רמה: {user.level} | ניקוד: {user.totalScore}</p>
+          {/* כאן נכניס את הקומפוננטות שלך: GameHeader, ChatBubble, OptionsList... */}
+        </div>
+      )}
+
+      {/* בהמשך נוסיף כאן:
+      {currentScreen === 'welcome' && <WelcomeScreen ... />}
+      {currentScreen === 'login' && <LoginScreen ... />}
+      {currentScreen === 'round-summary' && <RoundSummaryModal ... />}
+      */}
+    </div>
   );
 }
 
