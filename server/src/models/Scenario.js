@@ -32,13 +32,18 @@ const scenarioSchema = new mongoose.Schema(
       required: true,
       enum: ['8-10', '11-13', '14-16'],
     },
-    difficulty: {
+    level: {
       type: Number,
       required: true,
       min: 1,
       max: 3,
     },
-    topic: {
+    category: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    summary: {
       type: String,
       required: true,
       trim: true,
@@ -75,6 +80,6 @@ const scenarioSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-scenarioSchema.index({ ageGroup: 1, difficulty: 1, topic: 1 });
+scenarioSchema.index({ ageGroup: 1, level: 1, category: 1 });
 
 export default mongoose.model('Scenario', scenarioSchema);
