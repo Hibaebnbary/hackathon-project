@@ -23,50 +23,56 @@ const userSchema = new mongoose.Schema(
     },
     level: {
       type: Number,
-      default: 1,
+      required: true,
       min: 1,
       max: 3,
+      default: 1,
     },
     totalScore: {
       type: Number,
+      required: true,
       default: 0,
       min: 0,
     },
     roundNumber: {
       type: Number,
+      required: true,
       default: 1,
       min: 1,
     },
     completedInRound: {
       type: Number,
+      required: true,
       default: 0,
       min: 0,
-      max: 10,
     },
     correctInRound: {
       type: Number,
+      required: true,
       default: 0,
       min: 0,
-      max: 10,
     },
     wrongInRound: {
       type: Number,
+      required: true,
       default: 0,
       min: 0,
-      max: 10,
     },
     totalAnswered: {
       type: Number,
+      required: true,
       default: 0,
       min: 0,
     },
     totalCorrect: {
       type: Number,
+      required: true,
       default: 0,
       min: 0,
     },
     totalWrong: {
       type: Number,
+      required: true,
       default: 0,
       min: 0,
     },
@@ -74,11 +80,10 @@ const userSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-userSchema.pre('validate', function setUsernameLower(next) {
+userSchema.pre('validate', function setUsernameLower() {
   if (typeof this.username === 'string') {
     this.usernameLower = this.username.trim().toLowerCase();
   }
-  next();
 });
 
 export default mongoose.model('User', userSchema);
