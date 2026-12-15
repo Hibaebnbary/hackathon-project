@@ -10,12 +10,14 @@ function toObjectIdIfValid(id) {
   return id;
 }
 
+/** Creates a new scenario document with level and category. */
 export async function createScenario(scenarioData) {
   const scenario = new Scenario(scenarioData);
   const saved = await scenario.save();
   return saved.toObject();
 }
 
+/** Finds a scenario by ID. */
 export async function findScenarioById(scenarioId) {
   if (!scenarioId) {
     return null;
@@ -23,6 +25,7 @@ export async function findScenarioById(scenarioId) {
   return Scenario.findById(scenarioId).lean();
 }
 
+/** Retrieves recent scenario summaries for a user. */
 export async function getRecentScenarioSummaries(userId, limit = 10) {
   if (!userId) {
     return [];
@@ -48,6 +51,7 @@ export async function getRecentScenarioSummaries(userId, limit = 10) {
   return summaries;
 }
 
+/** Finds an unseen fallback scenario for user, ageGroup, and level. */
 export async function findUnseenFallbackScenario({ userId, ageGroup, level }) {
   if (!userId || !ageGroup || level === undefined || level === null) {
     return null;
@@ -70,6 +74,7 @@ export async function findUnseenFallbackScenario({ userId, ageGroup, level }) {
   return Scenario.findOne(query).lean();
 }
 
+/** Finds a previously missed scenario fallback for user, ageGroup, and level. */
 export async function findWrongPastFallbackScenario({ userId, ageGroup, level }) {
   if (!userId || !ageGroup || level === undefined || level === null) {
     return null;

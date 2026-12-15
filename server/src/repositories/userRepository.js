@@ -1,5 +1,6 @@
 import User from '../models/User.js';
 
+/** Creates a new user record in MongoDB. */
 export async function createUser({ username, ageGroup }) {
   const normalizedUsername = typeof username === 'string' ? username.trim() : '';
   const user = new User({
@@ -10,6 +11,7 @@ export async function createUser({ username, ageGroup }) {
   return user.save();
 }
 
+/** Finds a user by username. */
 export async function findUserByUsername(username) {
   if (typeof username !== 'string' || !username.trim()) {
     return null;
@@ -18,6 +20,7 @@ export async function findUserByUsername(username) {
   return User.findOne({ usernameLower: normalizedLower }).lean();
 }
 
+/** Finds a user by MongoDB ObjectId. */
 export async function findUserById(userId) {
   if (!userId) {
     return null;

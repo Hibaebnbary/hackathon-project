@@ -3,6 +3,7 @@ import Attempt from '../models/Attempt.js';
 import Assignment from '../models/Assignment.js';
 import User from '../models/User.js';
 
+/** Atomically records an attempt, closes the assignment, updates user progress, and handles rollback/ROLLBACK_FAILED. */
 export async function submitAttemptAndUpdateProgress({
   assignmentId,
   userId,
@@ -127,6 +128,7 @@ throw userErr;
   };
 }
 
+/** Aggregates correct and wrong attempt counts per category for a user. */
 export async function getCategoryStatsByUser(userId) {
   if (!userId) {
     return [];

@@ -1,5 +1,6 @@
 import Assignment from '../models/Assignment.js';
 
+/** Retrieves the active pending assignment for a user. */
 export async function getPendingAssignmentByUser(userId) {
   if (!userId) {
     return null;
@@ -7,6 +8,7 @@ export async function getPendingAssignmentByUser(userId) {
   return Assignment.findOne({ userId, status: 'pending' }).lean();
 }
 
+/** Creates a new scenario assignment for a user. */
 export async function createAssignment({
   userId,
   scenarioId,
@@ -25,6 +27,7 @@ export async function createAssignment({
   return assignment.save();
 }
 
+/** Finds an assignment by ID. */
 export async function findAssignmentById(assignmentId) {
   if (!assignmentId) {
     return null;
