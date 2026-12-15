@@ -8,7 +8,17 @@ const attemptSchema = new mongoose.Schema(
       required: true,
       unique: true,
     },
-    selectedActionId: {
+    userId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      required: true,
+    },
+    topic: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    selectedOptionId: {
       type: String,
       required: true,
       trim: true,
@@ -20,6 +30,7 @@ const attemptSchema = new mongoose.Schema(
     points: {
       type: Number,
       required: true,
+      enum: [0, 10],
       default: 0,
     },
     answeredAt: {
@@ -30,6 +41,7 @@ const attemptSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-const Attempt = mongoose.model('Attempt', attemptSchema);
+attemptSchema.index({ userId: 1, topic: 1 });
+attemptSchema.index({ userId: 1, isCorrect: 1 });
 
-export default Attempt;
+export default mongoose.model('Attempt', attemptSchema);

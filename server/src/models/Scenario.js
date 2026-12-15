@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 
-const actionSchema = new mongoose.Schema(
+const optionSchema = new mongoose.Schema(
   {
     id: {
       type: String,
@@ -15,7 +15,6 @@ const actionSchema = new mongoose.Schema(
     isCorrect: {
       type: Boolean,
       required: true,
-      default: false,
     },
     feedback: {
       type: String,
@@ -44,27 +43,38 @@ const scenarioSchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
-    screenType: {
-      type: String,
-      required: true,
-      trim: true,
-    },
     content: {
-      type: mongoose.Schema.Types.Mixed,
-      required: true,
+      sender: {
+        type: String,
+        required: true,
+        trim: true,
+      },
+      message: {
+        type: String,
+        required: true,
+        trim: true,
+      },
     },
-    actions: {
-      type: [actionSchema],
+    options: {
+      type: [optionSchema],
       required: true,
       validate: {
-        validator: (arr) => Array.isArray(arr) && arr.length > 0,
-        message: 'Scenario must include at least one action',
+        validator(arr) {
+          if (!Array.isArray(arr) || arr.length !== 3) {
+            return false;
+          }
+          const hasCorrect = arr.some((opt) => opt.isCorrect === true);
+          const hasWrong = arr.some((opt) => opt.isCorrect === false);
+          return hasCorrect && hasWrong;
+        },
+        message:
+          'A scenario must have exactly 3 options with at least one correct and one wrong option.',
       },
     },
   },
   { timestamps: true }
 );
 
-const Scenario = mongoose.model('Scenario', scenarioSchema);
+scenarioSchema.index({ ageGroup: 1, difficulty: 1, topic: 1 });
 
-export default Scenario;
+export default mongoose.model('Scenario', scenarioSchema);
