@@ -48,8 +48,8 @@ export async function getRecentScenarioSummaries(userId, limit = 10) {
   return summaries;
 }
 
-export async function findUnseenFallbackScenario({ userId, ageGroup, difficulty }) {
-  if (!userId || !ageGroup || difficulty === undefined || difficulty === null) {
+export async function findUnseenFallbackScenario({ userId, ageGroup, level }) {
+  if (!userId || !ageGroup || level === undefined || level === null) {
     return null;
   }
 
@@ -60,7 +60,7 @@ export async function findUnseenFallbackScenario({ userId, ageGroup, difficulty 
 
   const query = {
     ageGroup,
-    difficulty: Number(difficulty),
+    level: Number(level),
   };
 
   if (seenScenarioIds.length > 0) {
@@ -70,8 +70,8 @@ export async function findUnseenFallbackScenario({ userId, ageGroup, difficulty 
   return Scenario.findOne(query).lean();
 }
 
-export async function findWrongPastFallbackScenario({ userId, ageGroup, difficulty }) {
-  if (!userId || !ageGroup || difficulty === undefined || difficulty === null) {
+export async function findWrongPastFallbackScenario({ userId, ageGroup, level }) {
+  if (!userId || !ageGroup || level === undefined || level === null) {
     return null;
   }
 
@@ -102,6 +102,6 @@ export async function findWrongPastFallbackScenario({ userId, ageGroup, difficul
   return Scenario.findOne({
     _id: { $in: candidateScenarioIds },
     ageGroup,
-    difficulty: Number(difficulty),
+    level: Number(level),
   }).lean();
 }

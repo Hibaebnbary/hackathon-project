@@ -6,7 +6,7 @@ import User from '../models/User.js';
 export async function submitAttemptAndUpdateProgress({
   assignmentId,
   userId,
-  topic,
+  category,
   selectedOptionId,
   isCorrect,
   pointsEarned,
@@ -54,7 +54,7 @@ export async function submitAttemptAndUpdateProgress({
     const attemptDoc = new Attempt({
       assignmentId,
       userId,
-      topic,
+      category,
       selectedOptionId,
       isCorrect: Boolean(isCorrect),
       points: Number(pointsEarned ?? (isCorrect ? 10 : 0)),
@@ -82,48 +82,43 @@ export async function submitAttemptAndUpdateProgress({
   ).lean();
 
   if (!updatedAssignment) {
-    await Attempt.deleteOne({ _id: savedAttempt._id });
-    const err = new Error('Assignment already completed');
-    err.code = 'ASSIGNMENT_ALREADY_COMPLETED';
-    throw err;
-  }
+try {
+  await Attempt.deleteOne({ _id: savedAttempt._id });
+} catch (cleanupErr) {
+  const failErr = new Error('Assignment already completed and attempt cleanup failed');
+  failErr.code = 'ROLLBACK_FAILED';
+  failErr.cause = cleanupErr;
+  throw failErr;
+}
+const err = new Error('Assignment already completed');
+err.code = 'ASSIGNMENT_ALREADY_COMPLETED';
+throw err;
+}
 
-  const setFields = {};
-  if (updatedUserState && typeof updatedUserState === 'object') {
-    const allowedFields = [
-      'level',
-      'totalScore',
-      'roundNumber',
-      'completedInRound',
-      'correctInRound',
-      'wrongInRound',
-      'totalAnswered',
-      'totalCorrect',
-      'totalWrong',
-    ];
-    for (const key of allowedFields) {
-      if (updatedUserState[key] !== undefined) {
-        setFields[key] = updatedUserState[key];
-      }
-    }
-  }
-
-  const updatedUser = await User.findOneAndUpdate(
-    { _id: userId, totalAnswered: currentUser.totalAnswered },
-    Object.keys(setFields).length > 0 ? { $set: setFields } : {},
-    { returnDocument: 'after' }
-  ).lean();
-
-  if (!updatedUser) {
-    await Attempt.deleteOne({ _id: savedAttempt._id });
-    await Assignment.findOneAndUpdate(
-      { _id: assignmentId, userId, status: 'completed' },
-      { $set: { status: 'pending' }, $unset: { completedAt: '' } }
-    );
-    const err = new Error('User state changed concurrently, please retry');
-    err.code = 'STALE_USER_STATE';
-    throw err;
-  }
+let updatedUser;
+try {
+updatedUser = await updateUserProgress(userId, updatedUserState, currentUser.totalAnswered);
+} catch (userErr) {
+let rollbackFailed = false;
+try {
+  await Assignment.updateOne(
+    { _id: assignmentId, userId },
+    { $set: { status: 'pending', completedAt: null } }
+  );
+  await Attempt.deleteOne({ _id: savedAttempt._id });
+} catch (cleanupErr) {
+  rollbackFailed = true;
+  userErr.rollbackFailed = true;
+  userErr.cleanupError = cleanupErr;
+}
+if (rollbackFailed) {
+  const partialErr = new Error('Progress update failed and rollback also failed; partial state may exist');
+  partialErr.code = 'ROLLBACK_FAILED';
+  partialErr.cause = userErr;
+  throw partialErr;
+}
+throw userErr;
+}
 
   return {
     attempt: savedAttempt,
@@ -146,7 +141,7 @@ export async function getCategoryStatsByUser(userId) {
     { $match: { userId: objectUserId } },
     {
       $group: {
-        _id: '$topic',
+        _id: '$category',
         correctCount: {
           $sum: { $cond: [{ $eq: ['$isCorrect', true] }, 1, 0] },
         },
@@ -158,12 +153,12 @@ export async function getCategoryStatsByUser(userId) {
     {
       $project: {
         _id: 0,
-        topic: '$_id',
+        category: '$_id',
         correctCount: 1,
         wrongCount: 1,
       },
     },
-    { $sort: { topic: 1 } },
+    { $sort: { category: 1 } },
   ]);
 
   return rows;
