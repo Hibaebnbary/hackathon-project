@@ -6,7 +6,7 @@ import User from '../models/User.js';
 export async function submitAttemptAndUpdateProgress({
   assignmentId,
   userId,
-  category,
+  topic,
   selectedOptionId,
   isCorrect,
   pointsEarned,
@@ -39,7 +39,7 @@ export async function submitAttemptAndUpdateProgress({
   const attemptDoc = new Attempt({
     assignmentId,
     userId,
-    category,
+    topic,
     selectedOptionId,
     isCorrect: Boolean(isCorrect),
     points: Number(pointsEarned ?? (isCorrect ? 10 : 0)),
@@ -112,7 +112,7 @@ export async function getCategoryStatsByUser(userId) {
     { $match: { userId: objectUserId } },
     {
       $group: {
-        _id: '$category',
+        _id: '$topic',
         correctCount: {
           $sum: { $cond: [{ $eq: ['$isCorrect', true] }, 1, 0] },
         },
@@ -124,12 +124,12 @@ export async function getCategoryStatsByUser(userId) {
     {
       $project: {
         _id: 0,
-        category: '$_id',
+        topic: '$_id',
         correctCount: 1,
         wrongCount: 1,
       },
     },
-    { $sort: { category: 1 } },
+    { $sort: { topic: 1 } },
   ]);
 
   return rows;

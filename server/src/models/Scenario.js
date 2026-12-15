@@ -32,13 +32,13 @@ const scenarioSchema = new mongoose.Schema(
       required: true,
       enum: ['8-10', '11-13', '14-16'],
     },
-    level: {
+    difficulty: {
       type: Number,
       required: true,
       min: 1,
       max: 3,
     },
-    category: {
+    topic: {
       type: String,
       required: true,
       trim: true,
@@ -49,37 +49,29 @@ const scenarioSchema = new mongoose.Schema(
       trim: true,
     },
     content: {
-      sender: {
-        type: String,
-        required: true,
-        trim: true,
-      },
-      message: {
-        type: String,
-        required: true,
-        trim: true,
-      },
+      type: mongoose.Schema.Types.Mixed,
+      required: true,
     },
     options: {
       type: [optionSchema],
       required: true,
       validate: {
-        validator(arr) {
-          if (!Array.isArray(arr) || arr.length !== 3) {
+        validator(options) {
+          if (!Array.isArray(options) || options.length !== 3) {
             return false;
           }
-          const hasCorrect = arr.some((opt) => opt.isCorrect === true);
-          const hasWrong = arr.some((opt) => opt.isCorrect === false);
+          const hasCorrect = options.some((opt) => opt.isCorrect === true);
+          const hasWrong = options.some((opt) => opt.isCorrect === false);
           return hasCorrect && hasWrong;
         },
         message:
-          'A scenario must have exactly 3 options with at least one correct and one wrong option.',
+          'Scenario must have exactly 3 options with at least one correct and one incorrect option',
       },
     },
   },
   { timestamps: true }
 );
 
-scenarioSchema.index({ ageGroup: 1, level: 1, category: 1 });
+scenarioSchema.index({ ageGroup: 1, difficulty: 1, topic: 1 });
 
 export default mongoose.model('Scenario', scenarioSchema);

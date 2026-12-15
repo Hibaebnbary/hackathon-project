@@ -1,10 +1,19 @@
+import mongoose from 'mongoose';
 import Scenario from '../models/Scenario.js';
 import Assignment from '../models/Assignment.js';
 import Attempt from '../models/Attempt.js';
 
+function toObjectIdIfValid(id) {
+  if (typeof id === 'string' && mongoose.Types.ObjectId.isValid(id)) {
+    return new mongoose.Types.ObjectId(id);
+  }
+  return id;
+}
+
 export async function createScenario(scenarioData) {
   const scenario = new Scenario(scenarioData);
-  return scenario.save();
+  const saved = await scenario.save();
+  return saved.toObject();
 }
 
 export async function findScenarioById(scenarioId) {
@@ -19,78 +28,80 @@ export async function getRecentScenarioSummaries(userId, limit = 10) {
     return [];
   }
 
-  const recentAssignments = await Assignment.find({ userId })
+  const objectUserId = toObjectIdIfValid(userId);
+  const safeLimit = Math.max(1, Number(limit) || 10);
+
+  const recentAssignments = await Assignment.find({ userId: objectUserId })
     .sort({ assignedAt: -1 })
-    .limit(limit)
-    .populate('scenarioId', 'summary')
+    .limit(safeLimit)
+    .populate({ path: 'scenarioId', select: 'summary' })
     .lean();
 
-  if (!recentAssignments.length) {
-    return [];
+  const summaries = [];
+  for (const item of recentAssignments) {
+    const summary = item?.scenarioId?.summary;
+    if (typeof summary === 'string' && summary.trim().length > 0) {
+      summaries.push(summary);
+    }
   }
 
-  return recentAssignments
-    .map((item) => item.scenarioId?.summary)
-    .filter((summary) => typeof summary === 'string' && summary.trim().length > 0);
+  return summaries;
 }
 
-export async function findUnseenFallbackScenario({ userId, ageGroup, level }) {
-  const seenScenarioIds = await Assignment.distinct('scenarioId', { userId });
+export async function findUnseenFallbackScenario({ userId, ageGroup, difficulty }) {
+  if (!userId || !ageGroup || difficulty === undefined || difficulty === null) {
+    return null;
+  }
+
+  const objectUserId = toObjectIdIfValid(userId);
+  const seenScenarioIds = await Assignment.distinct('scenarioId', {
+    userId: objectUserId,
+  });
+
+  const query = {
+    ageGroup,
+    difficulty: Number(difficulty),
+  };
+
+  if (seenScenarioIds.length > 0) {
+    query._id = { $nin: seenScenarioIds };
+  }
+
+  return Scenario.findOne(query).lean();
+}
+
+export async function findWrongPastFallbackScenario({ userId, ageGroup, difficulty }) {
+  if (!userId || !ageGroup || difficulty === undefined || difficulty === null) {
+    return null;
+  }
+
+  const objectUserId = toObjectIdIfValid(userId);
+  const wrongAttempts = await Attempt.find({
+    userId: objectUserId,
+    isCorrect: false,
+  })
+    .select('assignmentId')
+    .lean();
+
+  if (wrongAttempts.length === 0) {
+    return null;
+  }
+
+  const wrongAssignmentIds = wrongAttempts.map((a) => a.assignmentId);
+  const wrongAssignments = await Assignment.find({
+    _id: { $in: wrongAssignmentIds },
+  })
+    .select('scenarioId')
+    .lean();
+
+  const candidateScenarioIds = wrongAssignments.map((a) => a.scenarioId);
+  if (candidateScenarioIds.length === 0) {
+    return null;
+  }
 
   return Scenario.findOne({
-    ageGroup,
-    level,
-    _id: { $nin: seenScenarioIds },
-  })
-    .sort({ createdAt: -1 })
-    .lean();
-}
-
-export async function findWrongPastFallbackScenario({ userId, ageGroup, level }) {
-  const wrongAttempts = await Attempt.find({ userId, isCorrect: false })
-    .sort({ answeredAt: -1 })
-    .populate('assignmentId', 'scenarioId')
-    .lean();
-
-  if (!wrongAttempts.length) {
-    return null;
-  }
-
-  const candidateScenarioIds = [];
-  const seen = new Set();
-
-  for (const attempt of wrongAttempts) {
-    const scenarioId = attempt.assignmentId?.scenarioId;
-    if (scenarioId) {
-      const idStr = scenarioId.toString();
-      if (!seen.has(idStr)) {
-        seen.add(idStr);
-        candidateScenarioIds.push(scenarioId);
-      }
-    }
-  }
-
-  if (!candidateScenarioIds.length) {
-    return null;
-  }
-
-  const matchingScenarios = await Scenario.find({
     _id: { $in: candidateScenarioIds },
     ageGroup,
-    level,
+    difficulty: Number(difficulty),
   }).lean();
-
-  if (!matchingScenarios.length) {
-    return null;
-  }
-
-  const byId = new Map(matchingScenarios.map((s) => [s._id.toString(), s]));
-  for (const id of candidateScenarioIds) {
-    const found = byId.get(id.toString());
-    if (found) {
-      return found;
-    }
-  }
-
-  return null;
 }
