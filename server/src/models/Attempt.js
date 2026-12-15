@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { VALID_TOPICS } from './Scenario.js';
 
 const attemptSchema = new mongoose.Schema(
   {
@@ -18,6 +19,7 @@ const attemptSchema = new mongoose.Schema(
       type: String,
       required: true,
       trim: true,
+      enum: VALID_TOPICS,
     },
     selectedOptionId: {
       type: String,

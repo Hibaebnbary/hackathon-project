@@ -1,4 +1,4 @@
-import mongoose from 'mongoose';
+﻿import mongoose from 'mongoose';
 import Attempt from '../models/Attempt.js';
 import Assignment from '../models/Assignment.js';
 import User from '../models/User.js';
@@ -23,10 +23,16 @@ export async function submitAttemptAndUpdateProgress({
     throw err;
   }
 
-  const assignment = await Assignment.findById(assignmentId);
+  const assignment = await Assignment.findById(assignmentId).lean();
   if (!assignment) {
     const err = new Error('Assignment not found');
     err.code = 'ASSIGNMENT_NOT_FOUND';
+    throw err;
+  }
+
+  if (String(assignment.userId) !== String(userId)) {
+    const err = new Error('Assignment does not belong to this user');
+    err.code = 'ASSIGNMENT_FORBIDDEN';
     throw err;
   }
 
@@ -36,30 +42,47 @@ export async function submitAttemptAndUpdateProgress({
     throw err;
   }
 
-  const attemptDoc = new Attempt({
-    assignmentId,
-    userId,
-    topic,
-    selectedOptionId,
-    isCorrect: Boolean(isCorrect),
-    points: Number(pointsEarned ?? (isCorrect ? 10 : 0)),
-    answeredAt: new Date(),
-  });
+  const currentUser = await User.findById(userId).lean();
+  if (!currentUser) {
+    const err = new Error('User not found');
+    err.code = 'USER_NOT_FOUND';
+    throw err;
+  }
 
-  const savedAttempt = await attemptDoc.save();
+  let savedAttempt;
+  try {
+    const attemptDoc = new Attempt({
+      assignmentId,
+      userId,
+      topic,
+      selectedOptionId,
+      isCorrect: Boolean(isCorrect),
+      points: Number(pointsEarned ?? (isCorrect ? 10 : 0)),
+      answeredAt: new Date(),
+    });
+    savedAttempt = (await attemptDoc.save()).toObject();
+  } catch (err) {
+    if (err?.code === 11000) {
+      const dupErr = new Error('Attempt already submitted for this assignment');
+      dupErr.code = 'DUPLICATE_ATTEMPT';
+      throw dupErr;
+    }
+    throw err;
+  }
 
   const updatedAssignment = await Assignment.findOneAndUpdate(
-    { _id: assignmentId, status: 'pending' },
+    { _id: assignmentId, userId, status: 'pending' },
     {
       $set: {
         status: 'completed',
         completedAt: new Date(),
       },
     },
-    { new: true }
+    { returnDocument: 'after' }
   ).lean();
 
   if (!updatedAssignment) {
+    await Attempt.deleteOne({ _id: savedAttempt._id });
     const err = new Error('Assignment already completed');
     err.code = 'ASSIGNMENT_ALREADY_COMPLETED';
     throw err;
@@ -86,13 +109,24 @@ export async function submitAttemptAndUpdateProgress({
   }
 
   const updatedUser = await User.findOneAndUpdate(
-    { _id: userId },
+    { _id: userId, totalAnswered: currentUser.totalAnswered },
     Object.keys(setFields).length > 0 ? { $set: setFields } : {},
-    { new: true }
+    { returnDocument: 'after' }
   ).lean();
 
+  if (!updatedUser) {
+    await Attempt.deleteOne({ _id: savedAttempt._id });
+    await Assignment.findOneAndUpdate(
+      { _id: assignmentId, userId, status: 'completed' },
+      { $set: { status: 'pending' }, $unset: { completedAt: '' } }
+    );
+    const err = new Error('User state changed concurrently, please retry');
+    err.code = 'STALE_USER_STATE';
+    throw err;
+  }
+
   return {
-    attempt: savedAttempt.toObject(),
+    attempt: savedAttempt,
     assignment: updatedAssignment,
     user: updatedUser,
   };

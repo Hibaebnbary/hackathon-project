@@ -1,5 +1,19 @@
 import mongoose from 'mongoose';
 
+export const VALID_TOPICS = [
+  'phishing',
+  'impersonation',
+  'privacy',
+  'passwords',
+  'permissions',
+  'scams',
+  'socialEngineering',
+  'cyberbullying',
+  'unsafeWebsites',
+  'imageSharing',
+  'unsafeContent',
+];
+
 const optionSchema = new mongoose.Schema(
   {
     id: {
@@ -42,6 +56,7 @@ const scenarioSchema = new mongoose.Schema(
       type: String,
       required: true,
       trim: true,
+      enum: VALID_TOPICS,
     },
     summary: {
       type: String,
