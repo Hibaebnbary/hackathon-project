@@ -93,4 +93,38 @@ export function validateAgeGroup(ageGroup)
     };
 
 }
+// ========================================
+// בדיקת תקינות מזהה המשתמש
+// ========================================
+
+// פונקציה לבדיקת תקינות מזהה המשתמש
+export function validateUserId(userId)
+{
+    // בדיקה האם מזהה המשתמש אינו מחרוזת
+    if (typeof userId !== "string")
+    {
+        return {
+            isValid: false,
+            message: "User ID must be a string"
+        };
+    }
+
+    // הסרת רווחים מתחילת המחרוזת ומסופה
+    const trimmedUserId = userId.trim();
+
+    // בדיקה האם המזהה ריק לאחר הסרת הרווחים
+    if (trimmedUserId.length === 0)
+    {
+        return {
+            isValid: false,
+            message: "User ID cannot be empty"
+        };
+    }
+
+    // החזרת תוצאה המציינת שהמזהה עבר את בדיקות התקינות
+    return {
+        isValid: true,
+        trimmedUserId: trimmedUserId
+    };
+}
  
