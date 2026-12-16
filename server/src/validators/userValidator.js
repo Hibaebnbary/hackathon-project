@@ -2,6 +2,9 @@
 // מכיל פונקציות משותפות לבדיקת שם המשתמש וקבוצת הגיל.
 // מטרתו למנוע שכפול קוד ולרכז את כללי התקינות במקום אחד.
 
+// ייבוא פונקציה כללית לבדיקת תקינות מזהים
+import { validateId } from './idValidator.js';
+
 // ========================================
 // בדיקת תקינות שם המשתמש
 // ========================================
@@ -100,31 +103,19 @@ export function validateAgeGroup(ageGroup)
 // פונקציה לבדיקת תקינות מזהה המשתמש
 export function validateUserId(userId)
 {
-    // בדיקה האם מזהה המשתמש אינו מחרוזת
-    if (typeof userId !== "string")
+    // הפעלת פונקציית בדיקת התקינות הכללית
+    const validationResult = validateId(userId, "User ID");
+
+    // במקרה של כישלון, החזרת תוצאת השגיאה
+    if (validationResult.isValid === false)
     {
-        return {
-            isValid: false,
-            message: "User ID must be a string"
-        };
+        return validationResult;
     }
 
-    // הסרת רווחים מתחילת המחרוזת ומסופה
-    const trimmedUserId = userId.trim();
-
-    // בדיקה האם המזהה ריק לאחר הסרת הרווחים
-    if (trimmedUserId.length === 0)
-    {
-        return {
-            isValid: false,
-            message: "User ID cannot be empty"
-        };
-    }
-
-    // החזרת תוצאה המציינת שהמזהה עבר את בדיקות התקינות
+    // החזרת מזהה המשתמש התקין במבנה התוצאה המקורי
     return {
         isValid: true,
-        trimmedUserId: trimmedUserId
+        trimmedUserId: validationResult.trimmedId
     };
 }
  
