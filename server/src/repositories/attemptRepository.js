@@ -51,76 +51,55 @@ export async function submitAttemptAndUpdateProgress({
     throw err;
   }
 
+  const session = await mongoose.startSession();
   let savedAttempt;
+  let updatedAssignment;
+  let updatedUser;
+
   try {
-    const attemptDoc = new Attempt({
-      assignmentId,
-      userId,
-      category,
-      selectedOptionId,
-      isCorrect: Boolean(isCorrect),
-      points: Number(pointsEarned ?? (isCorrect ? 10 : 0)),
-      answeredAt: new Date(),
+    await session.withTransaction(async () => {
+      try {
+        const attemptDoc = new Attempt({
+          assignmentId,
+          userId,
+          category,
+          selectedOptionId,
+          isCorrect: Boolean(isCorrect),
+          points: Number(pointsEarned ?? (isCorrect ? 10 : 0)),
+          answeredAt: new Date(),
+        });
+        savedAttempt = (await attemptDoc.save({ session })).toObject();
+      } catch (err) {
+        if (err?.code === 11000) {
+          const dupErr = new Error('Attempt already submitted for this assignment');
+          dupErr.code = 'DUPLICATE_ATTEMPT';
+          throw dupErr;
+        }
+        throw err;
+      }
+
+      updatedAssignment = await Assignment.findOneAndUpdate(
+        { _id: assignmentId, userId, status: 'pending' },
+        {
+          $set: {
+            status: 'completed',
+            completedAt: new Date(),
+          },
+        },
+        { returnDocument: 'after', session }
+      ).lean();
+
+      if (!updatedAssignment) {
+        const err = new Error('Assignment already completed');
+        err.code = 'ASSIGNMENT_ALREADY_COMPLETED';
+        throw err;
+      }
+
+      updatedUser = await updateUserProgress(userId, updatedUserState, currentUser.totalAnswered, session);
     });
-    savedAttempt = (await attemptDoc.save()).toObject();
-  } catch (err) {
-    if (err?.code === 11000) {
-      const dupErr = new Error('Attempt already submitted for this assignment');
-      dupErr.code = 'DUPLICATE_ATTEMPT';
-      throw dupErr;
-    }
-    throw err;
+  } finally {
+    await session.endSession();
   }
-
-  const updatedAssignment = await Assignment.findOneAndUpdate(
-    { _id: assignmentId, userId, status: 'pending' },
-    {
-      $set: {
-        status: 'completed',
-        completedAt: new Date(),
-      },
-    },
-    { returnDocument: 'after' }
-  ).lean();
-
-  if (!updatedAssignment) {
-try {
-  await Attempt.deleteOne({ _id: savedAttempt._id });
-} catch (cleanupErr) {
-  const failErr = new Error('Assignment already completed and attempt cleanup failed');
-  failErr.code = 'ROLLBACK_FAILED';
-  failErr.cause = cleanupErr;
-  throw failErr;
-}
-const err = new Error('Assignment already completed');
-err.code = 'ASSIGNMENT_ALREADY_COMPLETED';
-throw err;
-}
-
-let updatedUser;
-try {
-updatedUser = await updateUserProgress(userId, updatedUserState, currentUser.totalAnswered);
-} catch (userErr) {
-let rollbackFailed = false;
-try {
-  await Assignment.updateOne(
-    { _id: assignmentId, userId },
-    { $set: { status: 'pending', completedAt: null } }
-  );
-  await Attempt.deleteOne({ _id: savedAttempt._id });
-} catch (cleanupErr) {
-  rollbackFailed = true;
-  userErr.rollbackFailed = true;
-  userErr.cleanupError = cleanupErr;
-}
-if (rollbackFailed) {
-  const partialErr = new Error('Progress update failed and rollback also failed; partial state may exist');
-  partialErr.code = 'ROLLBACK_FAILED';
-  partialErr.cause = userErr;
-  throw partialErr;
-}
-throw userErr;
-}
 
   return {
     attempt: savedAttempt,
