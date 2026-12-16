@@ -18,18 +18,25 @@ import {
     validateUserId
 } from '../validators/userValidator.js';
 
+// ייבוא פונקציה לבדיקת תקינות גוף הבקשה
+import { validateRequestBody } from '../validators/requestValidator.js';
+
 // פונקציה לטיפול בבקשת הרשמת משתמש חדש
 export async function register(request, response) 
 {
-    // בדיקה האם גוף הבקשה חסר
-    if (!request.body) 
+    // הפעלת פונקציית בדיקת תקינות גוף הבקשה
+    const requestBodyValidationResult = validateRequestBody(request.body);
+
+    // בדיקה האם גוף הבקשה אינו תקין
+    if (requestBodyValidationResult.isValid === false)
     {
-        // הגדרת קוד שגיאה עבור בקשה לא תקינה
+        // הגדרת קוד שגיאה עבור קלט לא תקין
         response.status(400);
-        // שליחת פרטי השגיאה לצד הלקוח
+
+        // שליחת סיבת הכישלון שהתקבלה מפונקציית בדיקת התקינות
         response.json({
             error: "INVALID_INPUT",
-            message: "Request body is missing"
+            message: requestBodyValidationResult.message
         });
 
         // סיום הפונקציה בעקבות קלט לא תקין
@@ -145,16 +152,19 @@ export async function register(request, response)
 // פונקציה לטיפול בבקשת התחברות של משתמש קיים
 export async function login(request, response)
 {
-        // בדיקה האם גוף הבקשה חסר
-    if (!request.body)
+    // הפעלת פונקציית בדיקת תקינות גוף הבקשה
+    const requestBodyValidationResult = validateRequestBody(request.body);
+
+    // בדיקה האם גוף הבקשה אינו תקין
+    if (requestBodyValidationResult.isValid === false)
     {
-        // הגדרת קוד שגיאה עבור בקשה לא תקינה
+        // הגדרת קוד שגיאה עבור קלט לא תקין
         response.status(400);
 
-        // שליחת פרטי השגיאה לצד הלקוח
+        // שליחת סיבת הכישלון שהתקבלה מפונקציית בדיקת התקינות
         response.json({
             error: "INVALID_INPUT",
-            message: "Request body is missing"
+            message: requestBodyValidationResult.message
         });
 
         // סיום הפונקציה בעקבות קלט לא תקין
