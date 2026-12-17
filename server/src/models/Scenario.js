@@ -64,9 +64,25 @@ const scenarioSchema = new mongoose.Schema(
       trim: true,
     },
     content: {
-      type: mongoose.Schema.Types.Mixed,
-      required: true,
+  sender: {
+    type: String,
+    required: true,
+    trim: true,
+    validate: {
+      validator: (v) => typeof v === 'string' && v.trim().length > 0,
+      message: 'sender must be a non-empty string',
     },
+  },
+  message: {
+    type: String,
+    required: true,
+    trim: true,
+    validate: {
+      validator: (v) => typeof v === 'string' && v.trim().length > 0,
+      message: 'message must be a non-empty string',
+    },
+  },
+},
     options: {
       type: [optionSchema],
       required: true,
@@ -82,6 +98,14 @@ const scenarioSchema = new mongoose.Schema(
         message:
           'Scenario must have exactly 3 options with at least one correct and one incorrect option',
       },
+    {
+      validator: (options) => {
+        if (!Array.isArray(options)) return true;
+        const ids = options.map((o) => o?.id).filter((id) => typeof id === 'string' && id.trim().length > 0);
+        return new Set(ids).size === ids.length;
+      },
+      message: 'Scenario options must have unique ids',
+    },
     },
   },
   { timestamps: true }

@@ -15,7 +15,7 @@ const attemptSchema = new mongoose.Schema(
       required: true,
       index: true,
     },
-    topic: {
+    category: {
       type: String,
       required: true,
       trim: true,
@@ -45,6 +45,6 @@ const attemptSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-attemptSchema.index({ userId: 1, topic: 1, isCorrect: 1 });
+attemptSchema.index({ userId: 1, category: 1, isCorrect: 1 });
 
 export default mongoose.model('Attempt', attemptSchema);

@@ -3,6 +3,7 @@
 import Attempt from '../models/Attempt.js';
 import Assignment from '../models/Assignment.js';
 import User from '../models/User.js';
+import { updateUserProgress } from './userRepository.js';
 
 /** Atomically records an attempt, closes the assignment, updates user progress, and handles rollback/ROLLBACK_FAILED. */
 export async function submitAttemptAndUpdateProgress({
@@ -13,6 +14,7 @@ export async function submitAttemptAndUpdateProgress({
   isCorrect,
   pointsEarned,
   updatedUserState,
+  expectedTotalAnswered,
 }) {
   if (!assignmentId || !userId) {
     throw new Error('assignmentId and userId are required');
@@ -95,7 +97,7 @@ export async function submitAttemptAndUpdateProgress({
         throw err;
       }
 
-      updatedUser = await updateUserProgress(userId, updatedUserState, currentUser.totalAnswered, session);
+      updatedUser = await updateUserProgress(userId, updatedUserState, typeof expectedTotalAnswered === 'number' ? expectedTotalAnswered : currentUser.totalAnswered, session);
     });
   } finally {
     await session.endSession();
