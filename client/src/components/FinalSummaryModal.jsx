@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import CyberCat from './CyberCat.jsx';
 import './Account.css';
 
-function FinalSummaryModal({ progress, onClose }) {
+function FinalSummaryModal({ progress, onClose, onLogout })  {
   const dialogRef = useRef(null);
 
   useEffect(() => {
@@ -87,10 +87,19 @@ function FinalSummaryModal({ progress, onClose }) {
           />
         </div>
       </div>
+      <div className="account-summary-actions">
+        <button type="button" onClick={onClose}>
+          חזרה למשחק
+        </button>
 
-      <button type="button" onClick={onClose}>
-        חזרה למשחק
-      </button>
+        <button
+          type="button"
+          className="secondary"
+          onClick={onLogout}
+        >
+          התנתקות
+        </button>
+      </div>
     </dialog>
   );
 }

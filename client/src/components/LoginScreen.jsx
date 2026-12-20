@@ -87,7 +87,7 @@ function LoginScreen({ onLogin, onRegister }) {
             <input
               id="login-username"
               type="text"
-              placeholder="שם משתמש"
+              placeholder="למשל: CyberHero"
               value={username}
               onChange={(event) => {
                 setUsername(event.target.value);

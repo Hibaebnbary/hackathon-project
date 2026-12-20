@@ -14,7 +14,7 @@ const CyberCat = ({
       case 'happy':
         return 'כל הכבוד! תשובה מעולה! 🎉';
       case 'wrong':
-        return 'אופס! שים לב לפרטים... 😿';
+        return 'אופס! שימו לב לפרטים... 😿';
       case 'levelDown':
         return 'לא נורא, לומדים מטעויות! 💪';
       default:
@@ -169,6 +169,31 @@ return (
           <circle cx="105" cy="180" r="2.5" fill="#ffffff" />
           <circle cx="112" cy="182" r="2.5" fill="#ffffff" />
         </g>
+        {mood === 'loading' && (
+  <g className="cat-typing-paws">
+    <ellipse
+      className="cat-typing-paw first"
+      cx="87"
+      cy="162"
+      rx="8"
+      ry="5"
+      fill="#ffffff"
+      stroke="#1e293b"
+      strokeWidth="2.5"
+    />
+
+    <ellipse
+      className="cat-typing-paw second"
+      cx="125"
+      cy="162"
+      rx="8"
+      ry="5"
+      fill="#ffffff"
+      stroke="#1e293b"
+      strokeWidth="2.5"
+    />
+  </g>
+)}
       </svg>
     </div>
   );

@@ -1,7 +1,10 @@
 import './Account.css';
 import CyberCat from './CyberCat.jsx';
+import { useState } from 'react';
+import HowToPlayModal from './HowToPlayModal.jsx';
 
 function WelcomeScreen({ user, onStartGame }) {
+  const [showHelp, setShowHelp] = useState(false);
   return (
     <div className="account-screen account-themed" dir="rtl">
       <div className="account-card account-themed-card">
@@ -67,7 +70,19 @@ function WelcomeScreen({ user, onStartGame }) {
           <button type="button" onClick={onStartGame}>
             התחל משחק
           </button>
+<button
+  type="button"
+  className="secondary"
+  onClick={() => setShowHelp(true)}
+>
+  איך משחקים?
+</button>
 
+{showHelp && (
+  <HowToPlayModal
+    onClose={() => setShowHelp(false)}
+  />
+)}
         </div>
       </div>
     </div>

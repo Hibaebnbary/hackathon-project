@@ -93,7 +93,7 @@ function RegisterScreen({ onRegister, onBack }) {
             <input
               id="register-username"
               type="text"
-              placeholder="בחרו שם משתמש"
+              placeholder="למשל: CyberHero"
               value={username}
               onChange={(event) => {
                 setUsername(event.target.value);

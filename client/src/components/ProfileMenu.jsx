@@ -1,10 +1,8 @@
-
 import './Account.css';
 
 function ProfileMenu({
   username,
   onEditUsername,
-  onLogout,
   onClose,
 }) {
   return (
@@ -28,14 +26,6 @@ function ProfileMenu({
         onClick={onEditUsername}
       >
         ✏️ שינוי שם משתמש
-      </button>
-
-      <button
-        type="button"
-        className="account-menu-item account-logout"
-        onClick={onLogout}
-      >
-        התנתקות
       </button>
     </div>
   );

@@ -125,7 +125,6 @@ resumeVersion={resumeVersion}
                   <ProfileMenu
                     username={user.username}
                     onEditUsername={() => setActivePopup('edit')}
-                    onLogout={handleLogout}
                     onClose={() => setActivePopup(null)}
                   />
                 )}
@@ -145,6 +144,7 @@ resumeVersion={resumeVersion}
 
           {activePopup === 'summary' && progress && (
             <FinalSummaryModal
+            onLogout={handleLogout}
               progress={progress}
               onClose={() => {
   setActivePopup(null);

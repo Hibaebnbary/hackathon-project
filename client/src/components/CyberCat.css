@@ -123,3 +123,26 @@
   border-color: var(--danger);
   color: var(--danger);
 }
+.mood-loading .cat-typing-paw {
+  animation: catTyping 0.45s ease-in-out infinite;
+}
+
+.mood-loading .cat-typing-paw.second {
+  animation-delay: 0.225s;
+}
+
+@keyframes catTyping {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mood-loading .cat-typing-paw {
+    animation: none;
+  }
+}

@@ -21,6 +21,16 @@ import {
 
 import './Game.css';
 
+const CAT_MESSAGES = [
+  'בואו נבדוק את ההודעה יחד! 🔍',
+  'מה לדעתכם הכי בטוח לעשות?',
+  'שימו לב לפרטים הקטנים!',
+  'קחו את הזמן, אין צורך למהר.',
+  'בואו נחשוב לפני שנענה!',
+  'אני כאן איתכם!',
+  'חושבים פעמיים לפני שלוחצים!',
+  'קדימה, לאתגר הבא!',
+];
 function getErrorMessage(error) {
   switch (error.code) {
     case 'SCENARIO_UNAVAILABLE':
@@ -304,19 +314,27 @@ const GameScreen = ({
         <aside className="game-mascot-side">
           <CyberCat
             mood={
-              activeModal === 'levelDown'
-                ? 'levelDown'
-                : attemptResult
-                  ? attemptResult.isCorrect
-                    ? 'happy'
-                    : 'wrong'
-                  : 'idle'
-            }
-            customMessage={
-              isLoading && !currentScenario
-                ? 'רק רגע, אני מכין את האתגר הבא...'
-                : ''
-            }
+  isLoading && !currentScenario
+    ? 'loading'
+    : activeModal === 'levelDown'
+      ? 'levelDown'
+      : attemptResult
+        ? attemptResult.isCorrect
+          ? 'happy'
+          : 'wrong'
+        : 'idle'
+}
+           customMessage={
+  isLoading && !currentScenario
+    ? 'רק רגע, אני מכין את האתגר הבא...'
+    : !attemptResult && currentScenario
+      ? CAT_MESSAGES[
+          (currentScenario.scenarioNumber - 1 +
+            currentScenario.roundNumber - 1) %
+            CAT_MESSAGES.length
+        ]
+      : ''
+}
           />
         </aside>
 

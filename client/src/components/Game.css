@@ -440,11 +440,45 @@
   margin-top: 6px;
 }
 .game-profile-control .user-badge {
-  background: #FFF0BE;
+  background: #FFFFFFBD;
   color: var(--game-title-color);
   box-shadow: none;
 }
 
 .game-profile-control .user-badge:hover {
   background: #faecbe;
+}
+.game-modal-mascot {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto 8px;
+}
+
+.game-modal-mascot .cyber-cat-svg {
+  width: 95px;
+  height: auto;
+}
+
+.round-summary-modal,
+.level-down-modal {  background:
+    linear-gradient(#FFFFFFAD, #FFFFFFC6),
+    radial-gradient(circle at 85% 16%,
+      var(--game-yellow) 0 13%, transparent 14%),
+    radial-gradient(circle at 0% 68%,
+      var(--game-peach) 0 14%, transparent 15%),
+    radial-gradient(circle at 95% 90%,
+      var(--game-mint) 0 16%, transparent 17%),
+    linear-gradient(135deg,
+      var(--game-lilac), #E2DCFF, var(--game-sky));
+}
+.round-summary-extra {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+}
+.encouragement-text {
+  color: var(--game-title-color);
+  font-size: var(--game-label-size);
+  font-weight: 600;
+  margin: 10px 0 20px;
 }
