@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import CyberCat from './CyberCat.jsx';
 import './Account.css';
 
 function FinalSummaryModal({ progress, onClose }) {
@@ -14,7 +15,7 @@ function FinalSummaryModal({ progress, onClose }) {
   return (
     <dialog
       ref={dialogRef}
-      className="account-summary-dialog"
+      className="account-summary-dialog account-final-summary"
       dir="rtl"
       aria-labelledby="summary-title"
       onCancel={(event) => {
@@ -22,7 +23,11 @@ function FinalSummaryModal({ progress, onClose }) {
         onClose();
       }}
     >
-      <h1 id="summary-title">🏆 סיכום המשחק</h1>
+      <div className="account-summary-mascot">
+  <CyberCat mood="happy" showMessage={false} />
+</div>
+
+<h1 id="summary-title">סיכום המשחק</h1>
 
       <p className="subtitle">
         כל הכבוד, {progress.username}!

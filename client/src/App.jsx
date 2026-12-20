@@ -1,4 +1,4 @@
-
+import GameScreen from './components/GameScreen.jsx';
 import { useState } from 'react';
 import LoginScreen from './components/LoginScreen.jsx';
 import RegisterScreen from './components/RegisterScreen.jsx';
@@ -103,8 +103,9 @@ function App() {
     setCurrentScreen('login');
   }
 
-  return (
+      return (
     <div className="screen-container">
+
       {currentScreen === 'login' && (
         <LoginScreen
           onLogin={handleLogin}
@@ -127,69 +128,55 @@ function App() {
       )}
 
       {currentScreen === 'game' && (
-        <div className="container" dir="rtl">
+        <div className="game-test-page" dir="rtl">
 
-          <div className="account-profile-container">
-            <button
-              type="button"
-              aria-expanded={activePopup === 'profile'}
-              onClick={() =>
-                setActivePopup(
-                  activePopup === 'profile' ? null : 'profile'
-                )
-              }
-            >
-              👤 {user.username}
-            </button>
+          <GameScreen
+            user={user}
+            onEndGame={() => setActivePopup('summary')}
+            profileControl={
+              <div className="account-profile-container game-profile-control">
 
-            {activePopup === 'profile' && (
-              <ProfileMenu
-                username={user.username}
-                onEditUsername={() => setActivePopup('edit')}
-                onLogout={handleLogout}
-                onClose={() => setActivePopup(null)}
-              />
-            )}
-          </div>
+                <button
+                  type="button"
+                  className="user-badge"
+                  aria-label="פתיחת תפריט משתמש"
+                  aria-expanded={activePopup === 'profile'}
+                  onClick={() =>
+                    setActivePopup(
+                      activePopup === 'profile' ? null : 'profile'
+                    )
+                  }
+                >
+                  {user.username.slice(0, 2).toUpperCase()}
+                </button>
 
-          <h2>מסך המשחק של {user.username}</h2>
+                {activePopup === 'profile' && (
+                  <ProfileMenu
+                    username={user.username}
+                    onEditUsername={() => setActivePopup('edit')}
+                    onLogout={handleLogout}
+                    onClose={() => setActivePopup(null)}
+                  />
+                )}
 
-          <p>
-            רמה: {user.level} | ניקוד: {user.totalScore}
-          </p>
-
-          <button
-            type="button"
-            onClick={() => setActivePopup('summary')}
-          >
-            סיום משחק
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setActivePopup(null);
-              setCurrentScreen('welcome');
-            }}
-          >
-            חזרה
-          </button>
+              </div>
+            }
+          />
 
           {activePopup === 'summary' && (
             <FinalSummaryModal
-         
-  progress={{
-    username: user.username,
-    level: 2,
-    totalScore: 120,
-    totalAnswered: 16,
-    totalCorrect: 12,
-    totalWrong: 4,
-    successRate: 75,
-    roundNumber: 2,
-    completedInRound: 6,
-  }}
-  onClose={() => setActivePopup(null)}
+              progress={{
+                username: user.username,
+                level: 2,
+                totalScore: 120,
+                totalAnswered: 16,
+                totalCorrect: 12,
+                totalWrong: 4,
+                successRate: 75,
+                roundNumber: 2,
+                completedInRound: 6,
+              }}
+              onClose={() => setActivePopup(null)}
             />
           )}
 
@@ -203,6 +190,7 @@ function App() {
 
         </div>
       )}
+
     </div>
   );
 }
