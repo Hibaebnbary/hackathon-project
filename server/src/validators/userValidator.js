@@ -2,8 +2,8 @@
 // מכיל פונקציות משותפות לבדיקת שם המשתמש וקבוצת הגיל.
 // מטרתו למנוע שכפול קוד ולרכז את כללי התקינות במקום אחד.
 
-// ייבוא פונקציה כללית לבדיקת תקינות מזהים
-import { validateId } from './idValidator.js';
+// ייבוא פונקציה לבדיקת תקינות מזהים של מסד הנתונים
+import { validateObjectId } from './idValidator.js';
 
 // ========================================
 // בדיקת תקינות שם המשתמש
@@ -103,8 +103,8 @@ export function validateAgeGroup(ageGroup)
 // פונקציה לבדיקת תקינות מזהה המשתמש
 export function validateUserId(userId)
 {
-    // הפעלת פונקציית בדיקת התקינות הכללית
-    const validationResult = validateId(userId, "User ID");
+   // הפעלת פונקציית בדיקת תקינות מזהה של מסד הנתונים
+const validationResult = validateObjectId(userId, "User ID");
 
     // במקרה של כישלון, החזרת תוצאת השגיאה
     if (validationResult.isValid === false)
