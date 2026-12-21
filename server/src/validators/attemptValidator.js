@@ -2,8 +2,8 @@
 // הקובץ בודק את תקינות מזהה השיוך של הסיטואציה למשתמש
 // ואת תקינות מזהה אפשרות התשובה שנבחרה.
 
-// ייבוא פונקציה כללית לבדיקת תקינות מזהים
-import { validateId } from './idValidator.js';
+// ייבוא פונקציות לבדיקת תקינות מזהים כלליים ומזהים של מסד הנתונים
+import { validateId, validateObjectId } from './idValidator.js';
 
 // ========================================
 // בדיקת תקינות מזהה השיוך
@@ -12,8 +12,8 @@ import { validateId } from './idValidator.js';
 // פונקציה לבדיקת תקינות מזהה השיוך
 export function validateAssignmentId(assignmentId)
 {
-    // הפעלת פונקציית בדיקת התקינות הכללית
-    const validationResult = validateId(assignmentId, "Assignment ID");
+    // הפעלת פונקציית בדיקת תקינות מזהה של מסד הנתונים
+    const validationResult = validateObjectId(assignmentId, "Assignment ID");
 
     // במקרה של כישלון, החזרת תוצאת השגיאה
     if (validationResult.isValid === false)
