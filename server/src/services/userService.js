@@ -18,6 +18,8 @@ import {
     findUserById
 } from '../repositories/userRepository.js';
 
+import { calculateSuccessRate } from '../utils/gameUtils.js';
+
 // ========================================
 // בניית אובייקט תשובת המשתמש
 // ========================================
@@ -43,7 +45,8 @@ function buildUserResponse(user)
         wrongInRound: user.wrongInRound
     };
 }
- // ========================================
+
+// ========================================
 // הרשמת משתמש חדש
 // ========================================
 
@@ -128,40 +131,8 @@ export async function loginUser(username)
 
     // בניית אובייקט תשובת המשתמש באמצעות פונקציית העזר
     // והחזרתו לשכבת הבקרים
+
     return buildUserResponse(existingUser);
-}
-
-// ========================================
-// חישוב אחוזי הצלחה
-// ========================================
-
-/**
- * הפונקציה מקבלת את מספר התשובות הנכונות
- * ואת מספר התשובות הכולל של המשתמש.
- * מחשבת את אחוז ההצלחה ומעגלת אותו
- * לעד שתי ספרות אחרי הנקודה העשרונית.
- * אם המשתמש עדיין לא ענה על שאלות, מחזירה null.
- */
-function calculateSuccessRate(totalCorrect, totalAnswered)
-{
-    // מניעת חלוקה באפס כאשר המשתמש טרם ענה על שאלות
-    if (totalAnswered === 0)
-    {
-        return null;
-    }
-
-    // חישוב אחוז ההצלחה
-    const successRate = (totalCorrect / totalAnswered) * 100;
-
-    // הכפלה ב-100 לצורך הזזת הנקודה העשרונית שתי ספרות ימינה
-    const scaledSuccessRate = successRate * 100;
-
-    // הפונקציה Math.round מעגלת מספר למספר השלם הקרוב ביותר
-    const roundedSuccessRate = Math.round(scaledSuccessRate);
-
-    // חלוקה ב-100 לצורך החזרת הנקודה העשרונית למקומה
-    // והחזרת אחוז ההצלחה המעוגל
-    return roundedSuccessRate / 100;
 }
 
 // ========================================
