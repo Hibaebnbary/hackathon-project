@@ -27,24 +27,24 @@ export function validateScenario(scenario, expected = {}) {
   }
 
   // Check age group
-if (!VALID_AGE_GROUPS.includes(scenario.ageGroup)) {
-  errors.push('Invalid or missing ageGroup');
-} else if (
-  expected.ageGroup &&
-  scenario.ageGroup !== expected.ageGroup
-) {
-  errors.push('Returned ageGroup does not match requested ageGroup');
-}
+  if (!VALID_AGE_GROUPS.includes(scenario.ageGroup)) {
+    errors.push('Invalid or missing ageGroup');
+  } else if (
+    expected.ageGroup &&
+    scenario.ageGroup !== expected.ageGroup
+  ) {
+    errors.push('Returned ageGroup does not match requested ageGroup');
+  }
 
   // Check difficulty level
-if (![1, 2, 3].includes(scenario.level)) {
-  errors.push('Invalid or missing level');
-} else if (
-  expected.level !== undefined &&
-  scenario.level !== expected.level
-) {
-  errors.push('Returned level does not match requested level');
-}
+  if (![1, 2, 3].includes(scenario.level)) {
+    errors.push('Invalid or missing level');
+  } else if (
+    expected.level !== undefined &&
+    scenario.level !== expected.level
+  ) {
+    errors.push('Returned level does not match requested level');
+  }
 
   // Check category
   if (!VALID_CATEGORIES.includes(scenario.category)) {
@@ -92,7 +92,10 @@ if (![1, 2, 3].includes(scenario.level)) {
     }
 
     // Check that option IDs are unique
-    const optionIds = scenario.options.map(option => option?.id);
+    const optionIds = scenario.options.map(option =>
+      typeof option?.id === 'string' ? option.id.trim() : option?.id
+    );
+
     if (new Set(optionIds).size !== 3) {
       errors.push('Option IDs must be unique');
     }
