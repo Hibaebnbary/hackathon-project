@@ -86,8 +86,9 @@ const scenarioSchema = new mongoose.Schema(
     options: {
       type: [optionSchema],
       required: true,
-      validate: {
-        validator(options) {
+      validate: [
+        {
+          validator(options) {
           if (!Array.isArray(options) || options.length !== 3) {
             return false;
           }
@@ -95,19 +96,19 @@ const scenarioSchema = new mongoose.Schema(
           const hasWrong = options.some((opt) => opt.isCorrect === false);
           return hasCorrect && hasWrong;
         },
-        message:
-          'Scenario must have exactly 3 options with at least one correct and one incorrect option',
-      },
-    {
-      validator: (options) => {
+        message: 'Scenario must have exactly 3 options with at least one correct and one incorrect option',
+        },
+        {
+          validator: (options) => {
         if (!Array.isArray(options)) return true;
         const ids = options.map((o) => o?.id).filter((id) => typeof id === 'string' && id.trim().length > 0);
         return new Set(ids).size === ids.length;
       },
       message: 'Scenario options must have unique ids',
-    },
-    },
+        },
+      ],
   },
+    },
   { timestamps: true }
 );
 
