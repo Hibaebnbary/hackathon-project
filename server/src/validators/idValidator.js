@@ -35,3 +35,40 @@ export function validateId(id, fieldName)
         trimmedId: trimmedId
     };
 }
+// ========================================
+// בדיקת תקינות מזהה של מסד הנתונים
+// ========================================
+
+// פונקציה הבודקת את תקינותו הכללית של המזהה
+// ואת התאמתו לפורמט המזהים של מסד הנתונים.
+export function validateObjectId(id, fieldName)
+{
+    // הפעלת פונקציית בדיקת התקינות הכללית
+    const validationResult = validateId(id, fieldName);
+
+    // במקרה של כישלון, החזרת תוצאת השגיאה
+    if (validationResult.isValid === false)
+    {
+        return validationResult;
+    }
+
+    // הגדרת ביטוי רגולרי הדורש בדיוק 24 תווים,
+    // המורכבים מספרות ומאותיות A-F או a-f.
+    const objectIdPattern = /^[a-fA-F0-9]{24}$/;
+
+    // הפונקציה test בודקת התאמה לתבנית
+    // ומחזירה ערך בוליאני.
+    const isObjectIdValid = objectIdPattern.test(validationResult.trimmedId);
+
+    // בדיקה האם פורמט המזהה אינו תקין
+    if (isObjectIdValid === false)
+    {
+        return {
+            isValid: false,
+            message: fieldName + " must be a valid ObjectId"
+        };
+    }
+
+    // החזרת תוצאת הבדיקה לאחר הצלחת כל הבדיקות
+    return validationResult;
+}
