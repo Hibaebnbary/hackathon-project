@@ -47,4 +47,6 @@ assignmentSchema.index(
 assignmentSchema.index({ userId: 1, scenarioId: 1 });
 assignmentSchema.index({ userId: 1, roundNumber: 1 });
 
+assignmentSchema.index({ userId: 1, roundNumber: 1, scenarioNumber: 1 }, { unique: true });
+
 export default mongoose.model('Assignment', assignmentSchema);
