@@ -30,7 +30,16 @@ function GameHeader({
           שאלה: <strong>{scenarioNumber}/10</strong>
         </span>
       </div>
+      <span
+        className="game-audio-preview"
+        role="img"
+        aria-label="הקראה קולית – בקרוב"
+        title="הקראה קולית – בקרוב"
+      >
+        🔊
+      </span>
     </header>
+
   );
 }
 

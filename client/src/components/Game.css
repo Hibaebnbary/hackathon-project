@@ -505,3 +505,16 @@
   font-size: 14px;
   overflow-wrap: anywhere;
 }
+
+.game-audio-preview {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #FFFFFFAA;
+  font-size: 22px;
+  opacity: 0.7;
+  cursor: default;
+}
