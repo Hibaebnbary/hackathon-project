@@ -153,22 +153,56 @@ return (
         <circle cx="148" cy="198" r="5" fill="#fbcfe8" />
 
         {/* מחשב נייד אפור עם סמל כף רגל */}
-        <g className="cat-laptop">
-          <rect
-            x="64"
-            y="162"
-            width="82"
-            height="50"
-            rx="6"
-            fill={mood === 'happy' ? '#cbd5e1' : '#94a3b8'}
-            stroke="#1e293b"
-            strokeWidth="3.5"
-          />
-          <circle cx="105" cy="189" r="5" fill="#ffffff" />
-          <circle cx="98" cy="182" r="2.5" fill="#ffffff" />
-          <circle cx="105" cy="180" r="2.5" fill="#ffffff" />
-          <circle cx="112" cy="182" r="2.5" fill="#ffffff" />
-        </g>
+<g className="cat-laptop">
+  <rect
+    x="64"
+    y="162"
+    width="82"
+    height="50"
+    rx="6"
+    fill="#C8ADFB"
+    stroke="#1e293b"
+    strokeWidth="3.5"
+  />
+
+<g transform="translate(94 181) scale(0.9)">
+  <path
+    d="M1 5
+       Q0 3 3 5
+       L6 7
+       Q8 4 11 3
+       L9 1
+       Q9 -1 12 1
+       L15 3
+       Q21 3 25 8
+       Q26 9 24 11
+       Q20 14 15 14
+       L11 16
+       Q8 17 10 13
+       Q7 13 6 11
+       L2 13
+       Q0 14 1 11
+       L3 9
+       Z"
+    fill="#FFFFFF"
+  />
+
+  <path
+    d="M19 6 Q17 9 19 12"
+    fill="none"
+    stroke="#C8ADFB"
+    strokeWidth="1.3"
+    strokeLinecap="round"
+  />
+
+  <circle
+    cx="22"
+    cy="8.5"
+    r="1.2"
+    fill="#A17BE8"
+  />
+</g>
+</g>
         {mood === 'loading' && (
   <g className="cat-typing-paws">
     <ellipse

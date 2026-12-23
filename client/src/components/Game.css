@@ -482,3 +482,26 @@
   font-weight: 600;
   margin: 10px 0 20px;
 }
+.feedback-box .cyber-cat-wrapper {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.feedback-box .cyber-cat-svg {
+  width: 65px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.feedback-box .cat-speech-bubble {
+  flex: 1;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: 10px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}

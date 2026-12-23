@@ -146,3 +146,6 @@
     animation: none;
   }
 }
+.cyber-cat-wrapper .cat-laptop > rect {
+  fill: #C8ADFB !important;
+}

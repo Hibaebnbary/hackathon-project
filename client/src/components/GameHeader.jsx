@@ -2,8 +2,8 @@ function GameHeader({
   level,
   totalScore,
   scenarioNumber,
+  username,
   onEndGame,
-  profileControl,
 }) {
   return (
     <header className="game-header">
@@ -11,8 +11,10 @@ function GameHeader({
         type="button"
         className="btn-end-game"
         onClick={onEndGame}
+        aria-label="סיכום המשחק"
+        title="סיכום המשחק"
       >
-        סיים משחק
+        {username?.trim().charAt(0).toUpperCase() || '?'}
       </button>
 
       <div className="game-stats">
@@ -28,8 +30,6 @@ function GameHeader({
           שאלה: <strong>{scenarioNumber}/10</strong>
         </span>
       </div>
-
-      {profileControl}
     </header>
   );
 }

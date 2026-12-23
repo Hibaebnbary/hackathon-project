@@ -439,9 +439,24 @@
 
 .account-game-name {
   margin: 0;
-  font-size: var(--game-title-size);
-  font-weight: var(--game-title-weight);
-  color: var(--game-title-color);
+  font-size: clamp(42px, 14vw, 58px);
+  font-family: var(--game-font);
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  line-height: 1.15;
+  white-space: nowrap;
+  direction: ltr;
+  -webkit-text-stroke: 7px #FFFFFF;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 4px 2px #49375E40);
+}
+
+.logo-cat {
+  color: #A17BE8;
+}
+
+.logo-fish {
+  color: #F4BC2A;
 }
 
 .account-themed-body {
@@ -539,8 +554,8 @@
 
 .account-age-options {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
 
 .account-age-option {
@@ -751,4 +766,38 @@ background: var(--game-lilac);
   background: var(--game-lilac);
   border-radius: 10px;
   font-size: 20px;
+}
+.account-welcome-title {
+  width: 100%;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.account-welcome-actions {
+  width: 100%;
+  max-width: var(--game-control-width);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.account-welcome-actions .account-start-button {
+  width: 100%;
+  min-height: 56px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.account-welcome-secondary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.account-welcome-secondary button {
+  width: 100%;
+  height: auto;
+  min-height: 38px;
+  padding: 8px 6px;
+  font-size: 14px;
 }

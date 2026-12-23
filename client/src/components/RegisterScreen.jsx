@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import './Account.css';
 import CyberCat from './CyberCat.jsx';
-
+import { validateUsername } from './usernameValidation.js';
 function RegisterScreen({ onRegister, onBack }) {
   const [username, setUsername] = useState('');
   const [ageGroup, setAgeGroup] = useState('');
@@ -15,10 +15,12 @@ function RegisterScreen({ onRegister, onBack }) {
 
     setError('');
 
-    if (!username.trim()) {
-      setError('יש להזין שם משתמש');
-      return;
-    }
+const usernameError = validateUsername(username);
+
+if (usernameError) {
+  setError(usernameError);
+  return;
+}
 
     if (!ageGroup) {
       setError('יש לבחור קבוצת גיל');
@@ -75,9 +77,10 @@ function RegisterScreen({ onRegister, onBack }) {
 
           </div>
 
-          <p className="account-game-name" dir="ltr">
-            gamename
-          </p>
+<p className="account-game-name" dir="ltr">
+  <span className="logo-cat">Cat</span>
+  <span className="logo-fish">fish</span>
+</p>
         </div>
 
         <div className="account-themed-body">
@@ -93,7 +96,7 @@ function RegisterScreen({ onRegister, onBack }) {
             <input
               id="register-username"
               type="text"
-              placeholder="למשל: CyberHero"
+              placeholder="למשל: CyberHero_12"
               value={username}
               onChange={(event) => {
                 setUsername(event.target.value);
@@ -106,7 +109,7 @@ function RegisterScreen({ onRegister, onBack }) {
   <legend>קבוצת גיל</legend>
 
   <div className="account-age-options">
-    {['8-10', '11-13', '14-16'].map((group) => (
+    {['7-9', '10-12'].map((group) => (
       <label className="account-age-option" key={group}>
         <input
           type="radio"

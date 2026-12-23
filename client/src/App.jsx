@@ -4,14 +4,11 @@ import LoginScreen from './components/LoginScreen.jsx';
 import RegisterScreen from './components/RegisterScreen.jsx';
 import WelcomeScreen from './components/WelcomeScreen.jsx';
 import FinalSummaryModal from './components/FinalSummaryModal.jsx';
-import ProfileMenu from './components/ProfileMenu.jsx';
-import EditUsernameModal from './components/EditUsernameModal.jsx';
 
 import {
   loginUser,
   registerUser,
   getProgress,
-  updateUsername,
 } from './api.js';
 
 function App() {
@@ -35,16 +32,6 @@ function App() {
 
     setUser(newUser);
     setCurrentScreen('welcome');
-  }
-
-  async function handleEditUsername(newUsername) {
-    const updatedUser = await updateUsername(
-      user.userId,
-      newUsername
-    );
-
-    setUser(updatedUser);
-    setActivePopup(null);
   }
 
   async function handleEndGame() {
@@ -91,10 +78,11 @@ function App() {
       )}
 
       {currentScreen === 'welcome' && (
-        <WelcomeScreen
-          user={user}
-          onStartGame={() => setCurrentScreen('game')}
-        />
+       <WelcomeScreen
+  user={user}
+  onStartGame={() => setCurrentScreen('game')}
+  onBack={handleLogout}
+/>
       )}
 
       {currentScreen === 'game' && user && (
@@ -102,34 +90,8 @@ function App() {
           <GameScreen
             user={user}
             summaryLoading={summaryLoading}
-resumeVersion={resumeVersion}
+            resumeVersion={resumeVersion}
             onEndGame={handleEndGame}
-            profileControl={
-              <div className="account-profile-container game-profile-control">
-                <button
-                  type="button"
-                  className="user-badge"
-                  aria-label="פתיחת תפריט משתמש"
-                  aria-expanded={activePopup === 'profile'}
-                  disabled={summaryLoading}
-                  onClick={() =>
-                    setActivePopup(
-                      activePopup === 'profile' ? null : 'profile'
-                    )
-                  }
-                >
-                  {user.username.slice(0, 2).toUpperCase()}
-                </button>
-
-                {activePopup === 'profile' && (
-                  <ProfileMenu
-                    username={user.username}
-                    onEditUsername={() => setActivePopup('edit')}
-                    onClose={() => setActivePopup(null)}
-                  />
-                )}
-              </div>
-            }
           />
 
           {summaryLoading && (
@@ -144,20 +106,12 @@ resumeVersion={resumeVersion}
 
           {activePopup === 'summary' && progress && (
             <FinalSummaryModal
-            onLogout={handleLogout}
+              onLogout={handleLogout}
               progress={progress}
               onClose={() => {
-  setActivePopup(null);
-  setResumeVersion((prev) => prev + 1);
-}}
-            />
-          )}
-
-          {activePopup === 'edit' && (
-            <EditUsernameModal
-              username={user.username}
-              onSave={handleEditUsername}
-              onClose={() => setActivePopup(null)}
+                setActivePopup(null);
+                setResumeVersion((prev) => prev + 1);
+              }}
             />
           )}
         </div>

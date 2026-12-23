@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import './Account.css';
 import CyberCat from './CyberCat.jsx';
-
+import { validateUsername } from './usernameValidation.js';
 function LoginScreen({ onLogin, onRegister }) {
   const [username, setUsername] = useState('');
   const [error, setError] = useState('');
@@ -14,10 +14,12 @@ function LoginScreen({ onLogin, onRegister }) {
 
     setError('');
 
-    if (!username.trim()) {
-      setError('יש להזין שם משתמש');
-      return;
-    }
+ const usernameError = validateUsername(username);
+
+if (usernameError) {
+  setError(usernameError);
+  return;
+}
 
     setLoading(true);
 
@@ -69,9 +71,10 @@ function LoginScreen({ onLogin, onRegister }) {
 
           </div>
 
-          <p className="account-game-name" dir="ltr">
-            gamename
-          </p>
+<p className="account-game-name" dir="ltr">
+  <span className="logo-cat">Cat</span>
+  <span className="logo-fish">fish</span>
+</p>
         </div>
 
         <div className="account-themed-body">
@@ -87,7 +90,7 @@ function LoginScreen({ onLogin, onRegister }) {
             <input
               id="login-username"
               type="text"
-              placeholder="למשל: CyberHero"
+placeholder="למשל: CyberHero_12"
               value={username}
               onChange={(event) => {
                 setUsername(event.target.value);

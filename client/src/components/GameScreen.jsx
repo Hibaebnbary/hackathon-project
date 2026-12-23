@@ -60,7 +60,6 @@ function getErrorMessage(error) {
 const GameScreen = ({
   user,
   onEndGame,
-  profileControl,
   summaryLoading = false,
   resumeVersion = 0,
 }) => {
@@ -307,12 +306,17 @@ const GameScreen = ({
         }
         username={username}
         onEndGame={handleEndGame}
-        profileControl={profileControl}
       />
 
       <main className="game-layout">
-        <aside className="game-mascot-side">
+        <aside
+  className="game-mascot-side"
+  style={{
+    visibility: attemptResult ? 'hidden' : 'visible',
+  }}
+>
           <CyberCat
+          showMessage={!attemptResult}
             mood={
   isLoading && !currentScenario
     ? 'loading'

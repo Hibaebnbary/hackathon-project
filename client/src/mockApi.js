@@ -119,9 +119,9 @@ function userResponse(user) {
   };
 }
 
-createUser('Shaden', '11-13');
+createUser('Shaden', '10-12');
 
-Object.assign(createUser('DemoUp', '11-13'), {
+Object.assign(createUser('DemoUp', '10-12'), {
   level: 2,
   roundNumber: 2,
   completedInRound: 9,
@@ -133,7 +133,7 @@ Object.assign(createUser('DemoUp', '11-13'), {
   totalScore: 150,
 });
 
-Object.assign(createUser('DemoDown', '11-13'), {
+Object.assign(createUser('DemoDown', '10-12'), {
   level: 2,
   roundNumber: 2,
   completedInRound: 4,
@@ -152,7 +152,7 @@ export async function registerUser(username, ageGroup) {
 
   if (
     !username ||
-    !['8-10', '11-13', '14-16'].includes(ageGroup)
+    !['7-9', '10-12'].includes(ageGroup)
   ) {
     fail('INVALID_INPUT');
   }

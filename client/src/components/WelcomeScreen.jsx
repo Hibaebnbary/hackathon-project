@@ -1,10 +1,11 @@
+import { useState } from 'react';
 import './Account.css';
 import CyberCat from './CyberCat.jsx';
-import { useState } from 'react';
 import HowToPlayModal from './HowToPlayModal.jsx';
 
-function WelcomeScreen({ user, onStartGame }) {
+function WelcomeScreen({ user, onStartGame, onBack }) {
   const [showHelp, setShowHelp] = useState(false);
+
   return (
     <div className="account-screen account-themed" dir="rtl">
       <div className="account-card account-themed-card">
@@ -41,13 +42,16 @@ function WelcomeScreen({ user, onStartGame }) {
           </div>
 
           <p className="account-game-name" dir="ltr">
-            gamename
+            <span className="logo-cat">Cat</span>
+            <span className="logo-fish">fish</span>
           </p>
         </div>
 
         <div className="account-themed-body">
 
-          <h1>שלום, {user.username}</h1>
+          <h1 className="account-welcome-title">
+            שלום <bdi>{user.username}</bdi>!
+          </h1>
 
           <p className="account-themed-label">
             מוכנים לשחק?
@@ -67,22 +71,43 @@ function WelcomeScreen({ user, onStartGame }) {
 
           </div>
 
-          <button type="button" onClick={onStartGame}>
-            התחל משחק
-          </button>
-<button
-  type="button"
-  className="secondary"
-  onClick={() => setShowHelp(true)}
->
-  איך משחקים?
-</button>
+          <div className="account-welcome-actions">
 
-{showHelp && (
-  <HowToPlayModal
-    onClose={() => setShowHelp(false)}
-  />
-)}
+            <button
+              type="button"
+              className="account-start-button"
+              onClick={onStartGame}
+            >
+              התחל משחק
+            </button>
+
+            <div className="account-welcome-secondary">
+
+              <button
+                type="button"
+                className="secondary"
+                onClick={() => setShowHelp(true)}
+              >
+                איך משחקים?
+              </button>
+
+              <button
+                type="button"
+                className="secondary"
+                onClick={onBack}
+              >
+                חזרה לכניסה
+              </button>
+
+            </div>
+          </div>
+
+          {showHelp && (
+            <HowToPlayModal
+              onClose={() => setShowHelp(false)}
+            />
+          )}
+
         </div>
       </div>
     </div>
