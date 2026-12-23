@@ -1,5 +1,6 @@
-
 const VALID_AGE_GROUPS = ['7-9', '10-12'];
+
+
 const VALID_CATEGORIES = [
   'phishing',
   'impersonation',
@@ -14,8 +15,10 @@ const VALID_CATEGORIES = [
   'unsafeContent',
 ];
 
+
 export function validateScenario(scenario, expected = {}) {
   const errors = [];
+
 
   // Check that the response is an object
   if (!scenario || typeof scenario !== 'object' || Array.isArray(scenario)) {
@@ -24,6 +27,7 @@ export function validateScenario(scenario, expected = {}) {
       errors: ['Scenario must be an object'],
     };
   }
+
 
   // Check age group
   if (!VALID_AGE_GROUPS.includes(scenario.ageGroup)) {
@@ -35,6 +39,7 @@ export function validateScenario(scenario, expected = {}) {
     errors.push('Returned ageGroup does not match requested ageGroup');
   }
 
+
   // Check difficulty level
   if (![1, 2, 3].includes(scenario.level)) {
     errors.push('Invalid or missing level');
@@ -45,10 +50,12 @@ export function validateScenario(scenario, expected = {}) {
     errors.push('Returned level does not match requested level');
   }
 
+
   // Check category
   if (!VALID_CATEGORIES.includes(scenario.category)) {
     errors.push('Invalid or missing category');
   }
+
 
   // Check summary
   if (
@@ -57,6 +64,7 @@ export function validateScenario(scenario, expected = {}) {
   ) {
     errors.push('Missing or invalid summary');
   }
+
 
   // Check conversation content
   if (
@@ -69,6 +77,7 @@ export function validateScenario(scenario, expected = {}) {
   ) {
     errors.push('Invalid or missing conversation content');
   }
+
 
   // Check that there are exactly 3 options
   if (!Array.isArray(scenario.options) || scenario.options.length !== 3) {
@@ -86,27 +95,33 @@ export function validateScenario(scenario, expected = {}) {
       option.feedback.trim().length > 0
     );
 
+
     if (!validOptions) {
       errors.push('One or more options have missing or invalid fields');
     }
+
 
     // Check that option IDs are unique
     const optionIds = scenario.options.map(option =>
       typeof option?.id === 'string' ? option.id.trim() : option?.id
     );
 
+
     if (new Set(optionIds).size !== 3) {
       errors.push('Option IDs must be unique');
     }
+
 
     // Check that there is at least one correct and one incorrect answer
     const hasCorrect = scenario.options.some(option => option?.isCorrect === true);
     const hasWrong = scenario.options.some(option => option?.isCorrect === false);
 
+
     if (!hasCorrect || !hasWrong) {
       errors.push('Options must include at least one correct and one incorrect answer');
     }
   }
+
 
   return {
     valid: errors.length === 0,

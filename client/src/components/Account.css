@@ -1,0 +1,803 @@
+
+.account-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.account-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 32px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.account-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.account-card label {
+  text-align: right;
+  font-weight: 600;
+}
+
+.account-card input {
+  width: 100%;
+}
+
+.account-card button {
+  width: 100%;
+}
+
+.account-card .error {
+  margin: 0;
+  text-align: right;
+}
+.account-card select {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.account-stats {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.account-stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  background: var(--bg);
+  border-radius: 12px;
+}
+
+.account-stat span {
+  color: var(--muted);
+}
+
+.account-stat strong {
+  font-size: 28px;
+  color: var(--accent);
+}
+
+.account-summary-dialog {
+  width: 90%;
+  max-width: 420px;
+  max-height: 90vh;
+  overflow: auto;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  color: var(--text);
+  text-align: center;
+
+  background:
+    linear-gradient(#FFFFFFAD, #FFFFFFC6),
+    radial-gradient(circle at 85% 16%,
+      var(--game-yellow) 0 13%, transparent 14%),
+    radial-gradient(circle at 0% 68%,
+      var(--game-peach) 0 14%, transparent 15%),
+    radial-gradient(circle at 95% 90%,
+      var(--game-mint) 0 16%, transparent 17%),
+    linear-gradient(135deg,
+      var(--game-lilac), #E2DCFF, var(--game-sky));
+}
+
+.account-summary-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+.account-summary-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.account-progress-bar {
+  height: 10px;
+  background: var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.account-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 10px;
+  transition: width 0.5s ease;
+}
+
+.account-summary-dialog button {
+  width: 100%;
+}
+
+.account-profile-container {
+  position: relative;
+  display: inline-block;
+}
+
+.account-profile-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 225px;
+  padding: 12px;
+  background:
+  linear-gradient(#FFFFFFAD, #FFFFFFC6),
+  radial-gradient(circle at 85% 16%,
+    var(--game-mint) 0 13%, transparent 14%),
+  radial-gradient(circle at 0% 68%,
+    var(--game-yellow) 0 14%, transparent 15%),
+  radial-gradient(circle at 95% 90%,
+    var(--game-sky) 0 16%, transparent 17%),
+  linear-gradient(135deg,
+    var(--game-lilac), #E2DCFF, var(--game-lilac));
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 6px 20px #43277B20;
+  z-index: 100;
+}
+
+.game-profile-control .account-profile-menu {
+  right: auto;
+  left: 0;
+}
+
+.account-profile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 4px 12px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: var(--game-label-size);
+  color: var(--game-title-color);
+}
+
+.account-profile-header strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.account-profile-menu .account-close-button {
+  width: 30px;
+  height: 30px;
+  min-height: 30px;
+  flex-shrink: 0;
+  padding: 0;
+  border-radius: 9px;
+  background: var(--game-lilac);
+  color: var(--game-title-color);
+  font-size: 22px;
+  box-shadow: none;
+}
+
+.account-profile-menu .account-menu-item {
+  width: 100%;
+  min-height: var(--game-control-height);
+  padding: 10px;
+  margin-top: 8px;
+  background: var(--game-lilac);
+  color: var(--game-title-color);
+  border-radius: var(--game-control-radius);
+  font-size: var(--game-button-size);
+  font-weight: var(--game-button-weight);
+  text-align: center;
+  box-shadow: none;
+}
+
+.account-profile-menu .account-menu-item:hover,
+.account-profile-menu .account-close-button:hover {
+  background: var(--game-purple);
+}
+
+.account-profile-menu .account-logout {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  color: var(--danger);
+}
+
+.account-profile-menu .account-logout:hover {
+  background: #FFF0F0;
+}
+
+
+.account-summary-dialog.account-edit-dialog {
+  width: 90%;
+  max-width: 340px;
+  padding: 24px;
+  border-radius: 22px;
+  font-family: var(--game-font);
+  box-shadow: 0 8px 26px #43277B26;
+
+  background:
+    linear-gradient(#FFFFFFAD, #FFFFFFC6),
+    radial-gradient(circle at 85% 16%,
+      var(--game-mint) 0 13%, transparent 14%),
+    radial-gradient(circle at 0% 68%,
+      var(--game-yellow) 0 14%, transparent 15%),
+    radial-gradient(circle at 95% 90%,
+      var(--game-peach) 0 16%, transparent 17%),
+    linear-gradient(135deg,
+      var(--game-lilac), #E2DCFF, var(--game-sky));
+}
+
+.account-edit-dialog h2 {
+  margin: 0 0 24px;
+  font-size: var(--game-title-size);
+  font-weight: var(--game-title-weight);
+  color: var(--game-title-color);
+  text-align: center;
+}
+
+.account-edit-dialog form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.account-edit-dialog label {
+  text-align: right;
+  font-size: var(--game-label-size);
+  font-weight: var(--game-label-weight);
+  color: var(--game-label-color);
+}
+
+.account-edit-dialog input {
+  width: 100%;
+  min-height: var(--game-control-height);
+  box-sizing: border-box;
+  border: 2px solid var(--border);
+  border-radius: var(--game-control-radius);
+  background: #FFFFFF;
+  font-size: var(--game-input-size);
+  color: var(--text);
+}
+
+.account-edit-dialog input:focus {
+  outline: 2px solid var(--game-purple);
+  outline-offset: 2px;
+}
+
+.account-edit-dialog .error {
+  text-align: right;
+  margin: 0;
+}
+
+.account-edit-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.account-edit-actions button {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  min-height: var(--game-control-height);
+  border-radius: var(--game-control-radius);
+  background: var(--game-purple);
+  color: var(--game-button-color);
+  font-size: var(--game-button-size);
+  font-weight: var(--game-button-weight);
+}
+
+.account-edit-actions button.secondary {
+  background: #FFFFFF;
+  border: 2px solid var(--border);
+  color: var(--game-button-color);
+}
+
+.account-edit-actions button:hover:not(:disabled) {
+  background: var(--game-lilac);
+}
+.account-round-progress {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.account-round-progress h3 {
+  margin: 0 0 8px;
+  color: var(--accent);
+}
+
+.account-round-progress .account-progress-bar {
+  margin-bottom: 0;
+}
+.account-screen.account-themed {
+  min-height: 100svh;
+  font-family: var(--game-font);
+}
+
+.account-card.account-themed-card {
+  width: 100%;
+  max-width: var(--game-screen-width);
+  min-height: 740px;
+  padding: 0;
+  border-radius: 28px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--game-lilac);
+  box-shadow: 0 10px 28px #43277B1A;
+}
+
+.account-hero {
+  min-height: 275px;
+  padding: 22px 18px 35px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  background:
+    radial-gradient(circle at 84% 13%,
+      var(--game-yellow) 0 11%, transparent 12%),
+    radial-gradient(circle at 8% 86%,
+      var(--game-peach) 0 13%, transparent 14%),
+    radial-gradient(circle at 90% 88%,
+      var(--game-mint) 0 14%, transparent 15%),
+    linear-gradient(135deg,
+      var(--game-lilac), #E2DCFF, var(--game-sky));
+}
+
+.account-hero-mascot {
+  position: relative;
+  width: 210px;
+  height: 169px;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.account-hero-mascot::before {
+  content: '';
+  position: absolute;
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  background: #FFFFFF88;
+  box-shadow: 0 0 0 9px #FFFFFF38;
+  z-index: -2;
+}
+
+.account-hero-mascot::after {
+  content: '';
+  position: absolute;
+  width: 200px;
+  height: 112px;
+  border: 2px dashed #AB8CDCA8;
+  border-radius: 50%;
+  transform: rotate(-24deg);
+  z-index: -1;
+}
+
+.account-hero-mascot .cyber-cat-svg {
+  width: 163px;
+  height: auto;
+  filter: drop-shadow(0 3px 3px #49375E20);
+}
+
+.account-orbit-star {
+  position: absolute;
+  top: 9px;
+  left: 1px;
+  color: #D8A324;
+  font-size: 29px;
+}
+
+.account-orbit-star.second {
+  top: auto;
+  left: auto;
+  right: 1px;
+  bottom: 7px;
+  font-size: 26px;
+}
+
+.account-orbit-peach {
+  position: absolute;
+  left: 13px;
+  bottom: 30px;
+  width: 11px;
+  height: 11px;
+  background: var(--game-peach);
+  border-radius: 3px;
+  transform: rotate(25deg);
+}
+
+.account-orbit-mint {
+  position: absolute;
+  top: 22px;
+  right: 13px;
+  width: 13px;
+  height: 13px;
+  border: 3px solid #77DACA;
+  border-radius: 50%;
+}
+
+.account-game-name {
+  margin: 0;
+  font-size: clamp(42px, 14vw, 58px);
+  font-family: var(--game-font);
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  line-height: 1.15;
+  white-space: nowrap;
+  direction: ltr;
+  -webkit-text-stroke: 7px #FFFFFF;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 4px 2px #49375E40);
+}
+
+.logo-cat {
+  color: #A17BE8;
+}
+
+.logo-fish {
+  color: #F4BC2A;
+}
+
+.account-themed-body {
+  flex: 1;
+  position: relative;
+  margin-top: -16px;
+  padding: 31px 24px;
+  border-radius: 28px 28px 0 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+
+  background:
+    linear-gradient(#FFFFFFAD, #FFFFFFC6),
+    radial-gradient(circle at 85% 16%,
+      var(--game-yellow) 0 13%, transparent 14%),
+    radial-gradient(circle at 0% 68%,
+      var(--game-peach) 0 14%, transparent 15%),
+    radial-gradient(circle at 95% 90%,
+      var(--game-mint) 0 16%, transparent 17%),
+    linear-gradient(135deg,
+      var(--game-lilac), #E2DCFF, var(--game-sky));
+}
+
+.account-themed-body h1 {
+  margin: 0;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.account-themed-body form {
+  width: 100%;
+  max-width: var(--game-control-width);
+  gap: 12px;
+}
+
+.account-themed-body input,
+.account-themed-body select {
+  width: 100%;
+  min-height: var(--game-control-height);
+  border: 2px solid var(--border);
+  border-radius: var(--game-control-radius);
+  background: #FFFFFFBD;
+  font-size: var(--game-input-size);
+}
+
+.account-themed-body button {
+  width: 100%;
+  max-width: var(--game-control-width);
+}
+
+.account-themed-label {
+  margin: 0;
+  font-size: var(--game-label-size);
+  font-weight: var(--game-label-weight);
+  color: var(--game-label-color);
+}
+
+.account-form-divider {
+  width: 100%;
+  height: 1px;
+  background: #E8DAEF;
+  margin: 2px 0;
+}
+
+@media (max-width: 480px) {
+  .account-screen.account-themed {
+    padding: 0;
+  }
+
+  .account-card.account-themed-card {
+    max-width: 100%;
+    min-height: 100svh;
+    border-radius: 0;
+    border: none;
+  }
+}
+.account-age-group {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.account-age-group legend {
+  padding: 0;
+  margin-bottom: 10px;
+  font-size: var(--game-label-size);
+  font-weight: var(--game-label-weight);
+  color: var(--game-label-color);
+  text-align: right;
+}
+
+.account-age-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.account-age-option {
+  position: relative;
+  cursor: pointer;
+}
+
+.account-age-option input[type='radio'] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  opacity: 0;
+}
+
+.account-age-option span {
+  width: 100%;
+  height: var(--game-control-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFFBD;
+  border: 2px solid var(--border);
+  border-radius: var(--game-control-radius);
+  font-size: var(--game-button-size);
+  font-weight: var(--game-button-weight);
+  color: var(--game-button-color);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.account-age-option input:checked + span {
+  background: var(--game-purple);
+  border-color: var(--accent);
+}
+
+.account-age-option input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.account-age-option input:disabled + span {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.account-welcome-stats {
+  width: 100%;
+  max-width: var(--game-control-width);
+  gap: 12px;
+  margin: 0;
+}
+
+.account-welcome-stats .account-stat {
+
+background: var(--game-lilac);
+  padding: 16px 8px;
+}
+
+.account-welcome-stats .account-stat span {
+  font-size: var(--game-label-size);
+  font-weight: var(--game-label-weight);
+  color: var(--game-label-color);
+}
+
+.account-welcome-stats .account-stat strong {
+  font-size: var(--game-title-size);
+  font-weight: var(--game-title-weight);
+  color: var(--game-title-color);
+}
+.account-final-summary {
+  max-width: var(--game-screen-width);
+  max-height: 90svh;
+  padding: 22px;
+}
+
+.account-summary-mascot {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.account-summary-mascot .cyber-cat-svg {
+  width: 85px;
+  height: auto;
+}
+
+.account-final-summary h1 {
+  font-size: var(--game-title-size);
+  font-weight: var(--game-title-weight);
+  color: var(--game-title-color);
+}
+
+.account-final-summary .subtitle {
+  margin: 6px 0 16px;
+}
+
+.account-final-summary .account-summary-stats {
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.account-final-summary .account-stat {
+  padding: 12px 8px;
+  background: #FFFFFF65;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  gap: 4px;
+}
+
+.account-final-summary .account-stat span {
+  font-size: var(--game-label-size);
+  color: var(--game-label-color);
+}
+
+.account-final-summary .account-stat strong {
+  font-size: var(--game-title-size);
+  color: var(--game-title-color);
+}
+
+.account-final-summary .account-round-progress {
+  background: #FFFFFF65;
+  padding: 12px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+}
+
+.account-final-summary .account-round-progress h3 {
+  color: var(--game-title-color);
+  font-size: var(--game-label-size);
+}
+
+.account-final-summary .account-round-progress p {
+  margin: 8px 0 12px;
+}
+
+.account-final-summary .account-progress-bar {
+  height: 8px;
+}
+
+.account-final-summary .account-summary-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  max-width: 280px;
+  margin: 16px auto 0;
+}
+
+.account-final-summary .account-summary-actions button {
+  width: 100%;
+  min-height: 40px;
+  padding: 7px 10px;
+  margin: 0;
+  font-size: 14px;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.account-final-summary .account-summary-actions button.secondary {
+  background: #FCE4E4;
+  color: var(--danger);
+  border: 1px solid #F3C4C4;
+}
+
+.account-final-summary .account-summary-actions button.secondary:hover {
+  background: #F8CECE;
+}
+.account-help-dialog {
+  max-width: 340px;
+  padding: 24px;
+  border-radius: 24px;
+  font-family: var(--game-font);
+}
+
+.account-help-dialog h2 {
+  margin: 0 0 20px;
+  color: var(--game-title-color);
+}
+
+.account-help-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.account-help-steps li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #FFFFFF90;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  text-align: right;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.account-help-steps li span {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: var(--game-lilac);
+  border-radius: 10px;
+  font-size: 20px;
+}
+.account-welcome-title {
+  width: 100%;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.account-welcome-actions {
+  width: 100%;
+  max-width: var(--game-control-width);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.account-welcome-actions .account-start-button {
+  width: 100%;
+  min-height: 56px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.account-welcome-secondary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.account-welcome-secondary button {
+  width: 100%;
+  height: auto;
+  min-height: 38px;
+  padding: 8px 6px;
+  font-size: 14px;
+}

@@ -1,0 +1,151 @@
+/* מיכל החתול המלווה - הבועה מעל החתול */
+.cyber-cat-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.cyber-cat-svg {
+  overflow: visible;
+  flex-shrink: 0;
+}
+
+/* בועת דיבור של החתול */
+.cat-speech-bubble {
+  background-color: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 10px 14px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #1e293b;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+  position: relative;
+  max-width: 210px;
+  transition: all 0.25s ease;
+}
+
+.mood-happy .cat-speech-bubble {
+  background-color: #dcfce7;
+  border-color: #22c55e;
+  color: #14532d;
+}
+
+.mood-wrong .cat-speech-bubble,
+.mood-levelDown .cat-speech-bubble {
+  background-color: #fee2e2;
+  border-color: #ef4444;
+  color: #7f1d1d;
+}
+
+/* --- אנימציות החתול --- */
+.cat-head {
+  transform-origin: 105px 120px;
+  animation: catBreathe 3s ease-in-out infinite;
+}
+
+.cat-tail {
+  transform-origin: 155px 180px;
+  animation: tailWag 2.2s ease-in-out infinite;
+}
+
+.cat-eyes {
+  transform-origin: 105px 84px;
+  animation: catBlink 4s infinite;
+}
+
+.mood-happy .cyber-cat-svg {
+  animation: catJump 0.6s ease-in-out 2;
+}
+
+.mood-wrong .cat-head,
+.mood-levelDown .cat-head {
+  animation: catShake 0.5s ease-in-out;
+}
+
+@keyframes catBreathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+
+@keyframes tailWag {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(10deg); }
+}
+
+@keyframes catBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+@keyframes catJump {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes catShake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-6deg); }
+  75% { transform: rotate(6deg); }
+}
+.cyber-cat-svg .cat-body > rect {
+  fill: var(--game-cat-color);
+}
+
+.cyber-cat-svg .cat-laptop > rect {
+  fill: #ABA0CA;
+}
+
+.mood-happy .cat-laptop > rect {
+  fill: var(--game-purple-light);
+}
+
+.cat-speech-bubble {
+  font-family: var(--game-font);
+  font-size: var(--game-label-size);
+  font-weight: var(--game-label-weight);
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--game-label-color);
+}
+
+.mood-happy .cat-speech-bubble {
+  background: var(--success-bg);
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.mood-wrong .cat-speech-bubble,
+.mood-levelDown .cat-speech-bubble {
+  background: var(--error-bg);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.mood-loading .cat-typing-paw {
+  animation: catTyping 0.45s ease-in-out infinite;
+}
+
+.mood-loading .cat-typing-paw.second {
+  animation-delay: 0.225s;
+}
+
+@keyframes catTyping {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mood-loading .cat-typing-paw {
+    animation: none;
+  }
+}
+.cyber-cat-wrapper .cat-laptop > rect {
+  fill: #C8ADFB !important;
+}
