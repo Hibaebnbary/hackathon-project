@@ -72,7 +72,7 @@ export function validateUsername(username)
 export function validateAgeGroup(ageGroup)
 {
     // הגדרת מערך המכיל את קבוצות הגיל המותרות במשחק
-    const validAgeGroups = ["8-10", "11-13", "14-16"];
+    const validAgeGroups = ["7-9", "10-12"];
     // בדיקה האם קבוצת הגיל שהתקבלה היא אחת מהקבוצות המותרות.
     // הפונקציה includes בודקת אם ערך נמצא במערך ומחזירה ערך בוליאני.
     const isAgeGroupValid = validAgeGroups.includes(ageGroup);
