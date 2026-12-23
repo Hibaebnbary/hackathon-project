@@ -15,8 +15,13 @@ const scenarios = [
       { id: '3', text: 'לדווח על ההודעה' },
     ],
     correctOptionIds: ['2', '3'],
-    feedback: 'אסור לשתף סיסמאות עם אנשים אחרים.',
-  },
+feedbackByOption: {
+  '1': 'לא כדאי לשתף סיסמאות. מי שמקבל את הסיסמה שלכם עלול להיכנס לחשבון שלכם.',
+
+  '2': 'מצוין! התעלמות מהודעה חשודה עוזרת להגן על החשבון שלכם.',
+
+  '3': 'כל הכבוד! דיווח על הודעה חשודה יכול לעזור להגן גם על משתמשים אחרים.',
+},  },
   {
     scenarioId: 's102',
     sender: 'דני',
@@ -288,9 +293,8 @@ export async function submitAnswer(userId, assignmentId, optionId) {
 
   return {
     isCorrect,
-    feedback: isCorrect
-      ? `כל הכבוד! ${scenario.feedback}`
-      : scenario.feedback,
+   feedback: scenario.feedbackByOption?.[optionId]
+  ?? scenario.feedback,
     correctOptionIds: isCorrect ? [] : [...scenario.correctOptionIds],
     pointsEarned,
     totalScore: user.totalScore,
