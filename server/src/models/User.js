@@ -19,7 +19,7 @@ const userSchema = new mongoose.Schema(
     ageGroup: {
       type: String,
       required: true,
-      enum: ['8-10', '11-13', '14-16'],
+      enum: ['7-9', '10-12'],
     },
     level: {
       type: Number,
