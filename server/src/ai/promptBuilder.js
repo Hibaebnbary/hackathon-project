@@ -1,20 +1,13 @@
-
 const AGE_GUIDANCE = {
-  "8-10": `
-Use simple language and short sentences.
+  "7-9": `
+Use simple, clear language and short sentences suitable for ages 7-9.
 Create familiar situations involving games, friends, messages, and websites.
 Make risks relatively clear and avoid complicated explanations.
 `,
-  "11-13": `
-Use age-appropriate language with moderate complexity.
-Use situations involving group chats, social media, friendships, and peer pressure.
-Include situations that require the player to think before acting.
-`,
-  "14-16": `
-Use mature but age-appropriate language.
-Create realistic situations involving social media, online relationships,
-privacy, impersonation, manipulation, and digital identity.
-Include subtle risks that require critical thinking.
+  "10-12": `
+Use age-appropriate language with moderate complexity suitable for ages 10-12.
+Use situations involving group chats, games, social media, friendships, and peer pressure.
+Include situations that require thinking before acting and recognizing subtle risks.
 `,
 };
 
@@ -88,7 +81,7 @@ LANGUAGE REQUIREMENTS:
 - All answer options must be in Hebrew.
 - All feedback explanations must be in Hebrew.
 - The scenario summary must be in Hebrew.
-- Keep JSON property names and category identifiers exactly as specified.
+- Keep JSON property names and category identifiers in English exactly as specified.
 
 AGE GROUP: ${ageGroup}
 ${ageInstructions}
@@ -110,6 +103,8 @@ Maintain variety across scenarios and avoid repeatedly choosing
 the same category without a good reason.
 
 Choose exactly ONE main category from all 11 categories.
+The "category" field in the JSON MUST be an exact string match to one of these 11 English identifiers, with no extra spaces, punctuation, or Hebrew translation:
+phishing, impersonation, privacy, passwords, permissions, scams, socialEngineering, cyberbullying, unsafeWebsites, imageSharing, unsafeContent.
 
 PREVIOUS SCENARIOS:
 ${previousScenarios.length > 0
@@ -143,9 +138,15 @@ SAFETY AND QUALITY:
 - Incorrect answer options must never contain
   realistic examples of personal information.
 
+SAFE ANSWERS AND MULTIPLE CORRECT OPTIONS:
+- Multiple options CAN be marked as "isCorrect": true when more than one response is safe and appropriate for the situation.
+- For example, refusing a request for personal details and telling a trusted adult are both safe actions and should both have "isCorrect": true if both appear as safe choices.
+- NEVER mark a safe, responsible, and appropriate response as "isCorrect": false just because another option is also safe or slightly preferred.
+- Make sure each option's "feedback" matches its "isCorrect" value and explains why it is safe or unsafe.
+
 OPTIONS:
 - Return exactly 3 answer options.
-- Include at least one correct option and at least one incorrect option.
+- Include at least one correct option (isCorrect: true) and at least one incorrect option (isCorrect: false).
 - Each option must have a unique id, text, isCorrect, and feedback.
 
 SUMMARY:
