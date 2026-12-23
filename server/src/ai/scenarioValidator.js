@@ -1,6 +1,5 @@
 
-const VALID_AGE_GROUPS = ['8-10', '11-13', '14-16'];
-
+const VALID_AGE_GROUPS = ['7-9', '10-12'];
 const VALID_CATEGORIES = [
   'phishing',
   'impersonation',
