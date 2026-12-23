@@ -17,10 +17,15 @@ const assignmentSchema = new mongoose.Schema(
       required: true,
       min: 1,
     },
+    scenarioNumber: {
+      type: Number,
+      required: true,
+      min: 1,
+      max: 10,
+    },
     status: {
       type: String,
-      required: true,
-      enum: ['pending', 'completed', 'skipped'],
+      enum: ['pending', 'completed'],
       default: 'pending',
     },
     assignedAt: {
@@ -35,6 +40,13 @@ const assignmentSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-const Assignment = mongoose.model('Assignment', assignmentSchema);
+assignmentSchema.index(
+  { userId: 1 },
+  { unique: true, partialFilterExpression: { status: 'pending' } }
+);
+assignmentSchema.index({ userId: 1, scenarioId: 1 });
+assignmentSchema.index({ userId: 1, roundNumber: 1 });
 
-export default Assignment;
+assignmentSchema.index({ userId: 1, roundNumber: 1, scenarioNumber: 1 }, { unique: true });
+
+export default mongoose.model('Assignment', assignmentSchema);
